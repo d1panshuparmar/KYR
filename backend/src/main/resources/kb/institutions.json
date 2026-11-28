@@ -1,0 +1,19 @@
+[
+  {"name": "National Legal Services Authority (NALSA)", "type": "legal_aid", "scope": "National", "url": "https://nalsa.gov.in", "phone": "15100", "note": "Free legal aid, Lok Adalats, victim compensation. Apply online or via the Legal Services app."},
+  {"name": "State Legal Services Authority (SLSA)", "type": "legal_aid", "scope": "State", "url": "https://nalsa.gov.in/state-legal-services-authorities", "phone": "15100", "note": "Every State/UT has one at the High Court seat."},
+  {"name": "District Legal Services Authority (DLSA)", "type": "legal_aid", "scope": "District", "url": "https://nalsa.gov.in", "phone": "15100", "note": "Front office at every District Court; Taluk Legal Services Committees at sub-divisional courts."},
+  {"name": "Tele-Law (Department of Justice)", "type": "legal_aid", "scope": "National", "url": "https://www.tele-law.in", "phone": "14454", "note": "Free legal advice from panel lawyers via video/phone through Common Service Centres."},
+  {"name": "Nyaya Bandhu (pro bono lawyers)", "type": "legal_aid", "scope": "National", "url": "https://probono-doj.in", "phone": "", "note": "Connects eligible people with pro bono advocates."},
+  {"name": "eCourts Services", "type": "court", "scope": "National", "url": "https://ecourts.gov.in", "phone": "", "note": "Case status, cause lists, orders and court locations for all district courts."},
+  {"name": "National Consumer Helpline", "type": "consumer_commission", "scope": "National", "url": "https://consumerhelpline.gov.in", "phone": "1915", "note": "Pre-litigation mediation with companies."},
+  {"name": "e-Daakhil (Consumer Commissions)", "type": "consumer_commission", "scope": "National", "url": "https://edaakhil.nic.in", "phone": "", "note": "File consumer complaints online."},
+  {"name": "National Cyber Crime Reporting Portal", "type": "police", "scope": "National", "url": "https://cybercrime.gov.in", "phone": "1930", "note": "Report financial fraud immediately to freeze funds."},
+  {"name": "National Commission for Women", "type": "government_office", "scope": "National", "url": "https://ncw.nic.in", "phone": "7827170170", "note": "Complaints about violence and harassment against women."},
+  {"name": "National Human Rights Commission", "type": "government_office", "scope": "National", "url": "https://nhrc.nic.in", "phone": "14433", "note": "Custodial violence and human rights violations."},
+  {"name": "Central Information Commission", "type": "government_office", "scope": "National", "url": "https://cic.gov.in", "phone": "", "note": "Second appeals under the RTI Act for central authorities."},
+  {"name": "RBI Integrated Ombudsman", "type": "government_office", "scope": "National", "url": "https://cms.rbi.org.in", "phone": "14448", "note": "Complaints against banks, NBFCs and payment apps."},
+  {"name": "Childline", "type": "police", "scope": "National", "url": "https://www.childlineindia.org", "phone": "1098", "note": "24x7 emergency service for children."},
+  {"name": "Elderline", "type": "government_office", "scope": "National", "url": "https://elderline.dosje.gov.in", "phone": "14567", "note": "Helpline for senior citizens."},
+  {"name": "Women Helpline", "type": "police", "scope": "National", "url": "https://wcd.nic.in", "phone": "181", "note": "24x7 helpline for women in distress; One Stop Centres in every district."},
+  {"name": "Emergency Response Support System", "type": "police", "scope": "National", "url": "https://112.gov.in", "phone": "112", "note": "Police, fire, ambulance."}
+]

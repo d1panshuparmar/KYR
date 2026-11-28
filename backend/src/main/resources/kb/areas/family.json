@@ -1,0 +1,101 @@
+{
+  "area": {
+    "id": "family",
+    "name": "Family Law: Marriage, Divorce, Maintenance & Custody",
+    "description": "Divorce and separation, maintenance for wives, children and parents, child custody, marriage registration and inheritance.",
+    "keywords": ["divorce", "talaq", "separation", "maintenance", "alimony", "custody", "child custody", "marriage", "wife", "husband left", "mutual consent", "inheritance", "property share", "succession", "will", "daughter share", "ancestral property", "guardian", "marriage registration", "restitution", "deserted", "kharcha"],
+    "helpPlaces": ["court", "legal_aid", "lawyer"]
+  },
+  "provisions": [
+    {
+      "id": "hma-13",
+      "act": "Hindu Marriage Act, 1955",
+      "section": "Section 13",
+      "title": "Grounds for divorce",
+      "text": "Either spouse may seek divorce on grounds including adultery, cruelty, desertion for at least 2 years, conversion to another religion, incurable unsoundness of mind, venereal disease in communicable form, renunciation of the world, or not being heard of as alive for 7 years. A wife has additional grounds under Section 13(2).",
+      "annotation": "Applies to Hindus, Buddhists, Jains and Sikhs. Mental cruelty is the most common ground (Samar Ghosh v. Jaya Ghosh, 2007 lists examples). Muslims, Christians and Parsis have their own laws; inter-faith couples married under the Special Marriage Act use its Section 27.",
+      "consequence": "Decree of divorce by the Family Court.",
+      "keywords": ["divorce", "grounds", "cruelty", "desertion", "adultery", "contested divorce"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "hma-13b",
+      "act": "Hindu Marriage Act, 1955",
+      "section": "Section 13B",
+      "title": "Divorce by mutual consent",
+      "text": "Spouses who have lived separately for at least one year and have mutually agreed that they cannot live together can jointly petition for divorce. The second motion is made between 6 and 18 months after the first.",
+      "annotation": "Amardeep Singh v. Harveen Kaur (2017): the 6-month cooling period can be waived by the court where settlement is complete. Shilpa Sailesh v. Varun Sreenivasan (2023): the Supreme Court can dissolve a marriage for irretrievable breakdown under Article 142. Agree in writing on alimony, custody and stridhan.",
+      "consequence": "Faster, less expensive divorce.",
+      "keywords": ["mutual consent", "mutual divorce", "13b", "cooling period", "settlement"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bnss-144",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Section 144",
+      "title": "Maintenance of wives, children and parents",
+      "text": "A person with sufficient means who neglects or refuses to maintain his wife (unable to maintain herself), minor children, or parents unable to maintain themselves can be ordered by the Magistrate/Family Court to pay monthly maintenance. Interim maintenance and expenses can be ordered during the case, ideally within 60 days of notice.",
+      "annotation": "Replaces Section 125 CrPC; secular, applies to all religions including Muslim women (Mohd. Abdul Samad v. State of Telangana, 2024). Rajnesh v. Neha (2020): maintenance runs from the date of application; both sides must file asset-and-income affidavits.",
+      "consequence": "Monthly maintenance; non-payment can lead to warrant and imprisonment up to one month per default.",
+      "keywords": ["maintenance", "125", "kharcha", "wife maintenance", "child maintenance", "parents maintenance", "alimony"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "hma-24-25",
+      "act": "Hindu Marriage Act, 1955",
+      "section": "Sections 24 and 25",
+      "title": "Interim maintenance and permanent alimony",
+      "text": "During any matrimonial case, a spouse without sufficient independent income can claim maintenance and litigation expenses (S.24). At the time of or after the decree, the court can order permanent alimony as a lump sum or periodic payment (S.25).",
+      "annotation": "Either husband or wife can claim. Courts consider income, standard of living, assets and conduct.",
+      "consequence": "Monthly/lump-sum support.",
+      "keywords": ["alimony", "interim maintenance", "litigation expenses", "permanent alimony"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "gwa-7-17",
+      "act": "Guardians and Wards Act, 1890 / Hindu Minority and Guardianship Act, 1956",
+      "section": "GWA Sections 7, 17; HMGA Sections 6, 13",
+      "title": "Child custody and guardianship",
+      "text": "The Family Court can appoint a guardian or decide custody of a minor. The welfare of the child is the paramount consideration (GWA S.17; HMGA S.13). Under HMGA S.6, custody of a child below 5 years is ordinarily with the mother.",
+      "annotation": "Courts commonly give one parent custody and the other visitation rights. The child's preference is considered if mature enough. Removing a child against a custody order can amount to contempt.",
+      "consequence": "Custody, visitation and guardianship orders.",
+      "keywords": ["custody", "child custody", "guardian", "visitation", "children", "minor"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "hsa-6",
+      "act": "Hindu Succession Act, 1956",
+      "section": "Sections 6, 8 and 14",
+      "title": "Daughters' equal right in ancestral property; intestate succession",
+      "text": "Since the 2005 amendment, a daughter is a coparcener by birth with the same rights and liabilities as a son in joint family (ancestral) property (S.6). Self-acquired property of a Hindu male who dies without a will goes first to Class I heirs (widow, children, mother) in equal shares (S.8). Property possessed by a Hindu woman is her absolute property (S.14).",
+      "annotation": "Vineeta Sharma v. Rakesh Sharma (2020): the daughter's right applies even if the father died before 2005. Partition requires agreement or a partition suit. Get mutation in revenue records after succession.",
+      "consequence": "Equal share for daughters; partition suits.",
+      "keywords": ["inheritance", "ancestral property", "daughter share", "succession", "partition", "father died", "property share"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Try counselling or mediation", "details": "Family Courts have counsellors and mediation centres; Lok Adalats can record settlements free of cost."},
+      {"title": "Decide the remedy", "details": "Mutual consent divorce (if both agree), contested divorce, maintenance petition, custody petition or partition suit."},
+      {"title": "Draft and file the petition", "details": "File in the Family Court (or District Court) where you live, where the marriage was solemnised, or where you last lived together. Attach documents and an affidavit of assets and income."},
+      {"title": "Ask for interim relief", "details": "Request interim maintenance and interim custody/visitation at the first hearing."},
+      {"title": "Attend hearings and mediation", "details": "Keep copies of all orders. Non-compliance with maintenance orders can be enforced by recovery warrant."},
+      {"title": "Free legal aid", "details": "Women and children are entitled to free legal aid. Contact the DLSA at the district court."}
+    ],
+    "documents": [
+      {"name": "Marriage certificate, wedding invitation and photos", "why": "Proves marriage."},
+      {"name": "Address proof of both parties", "why": "Determines court jurisdiction."},
+      {"name": "Income, assets and expenses affidavit", "why": "Mandatory in maintenance cases (Rajnesh v. Neha)."},
+      {"name": "Children's birth certificates and school fee receipts", "why": "Custody and child maintenance."},
+      {"name": "Evidence of cruelty/desertion", "why": "Contested divorce grounds."},
+      {"name": "Family tree, death certificate, property documents", "why": "Inheritance and partition claims."}
+    ],
+    "authorities": ["Family Court", "District Court (civil suits, succession certificate)", "Mediation centre", "Lok Adalat", "Sub-Registrar / Tehsil (mutation, marriage registration)"],
+    "timelines": ["Mutual consent: one year of separation before filing; second motion 6 to 18 months after the first (waivable).", "Interim maintenance applications should be decided within 60 days."],
+    "helplines": [
+      {"name": "NALSA legal aid", "number": "15100", "url": "https://nalsa.gov.in"},
+      {"name": "Women Helpline", "number": "181", "url": "https://wcd.nic.in"}
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "area": {
+    "id": "motor_accident",
+    "name": "Road Accidents & Motor Vehicle Claims",
+    "description": "Accident compensation, hit-and-run, insurance claims, helping accident victims and traffic offences.",
+    "keywords": ["accident", "road accident", "hit and run", "car accident", "bike accident", "injured in accident", "died in accident", "mact", "accident claim", "insurance", "third party", "vehicle", "truck", "traffic challan", "driving licence", "good samaritan", "rash driving", "drunk driving"],
+    "helpPlaces": ["police", "court", "legal_aid"]
+  },
+  "provisions": [
+    {
+      "id": "mva-166",
+      "act": "Motor Vehicles Act, 1988",
+      "section": "Sections 165, 166 and 168",
+      "title": "Compensation claims before the Motor Accident Claims Tribunal",
+      "text": "Victims of road accidents, or legal heirs of a person who died, can file a claim for compensation before the Motor Accident Claims Tribunal (MACT) of the area where the accident occurred, where the claimant resides or where the defendant resides (S.166). The claim must be filed within 6 months of the accident. The police's Detailed Accident Report (DAR) can itself be treated as a claim application.",
+      "annotation": "Compensation covers medical expenses, loss of income, future prospects, pain and suffering and loss of dependency (Sarla Verma, 2009; Pranay Sethi, 2017 for future prospects). The insurer of the offending vehicle pays. Under the 2022 rules, police must file the First Accident Report with the MACT within 48 hours.",
+      "consequence": "Compensation award with interest.",
+      "keywords": ["mact", "accident claim", "compensation", "insurance claim", "death in accident", "injury compensation"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "mva-161",
+      "act": "Motor Vehicles Act, 1988",
+      "section": "Section 161",
+      "title": "Hit-and-run compensation",
+      "text": "Where the vehicle cannot be traced, compensation is paid from the Motor Vehicle Accident Fund: Rs 2 lakh for death and Rs 50,000 for grievous hurt.",
+      "annotation": "Apply to the Claims Enquiry Officer (usually the SDM/Tehsildar) with the FIR, post-mortem/medical report and ID documents. This is in addition to any later MACT claim if the vehicle is traced.",
+      "consequence": "Fixed compensation from the Fund.",
+      "keywords": ["hit and run", "unknown vehicle", "vehicle not traced", "solatium"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "mva-134a",
+      "act": "Motor Vehicles Act, 1988",
+      "section": "Sections 134 and 134A",
+      "title": "Duties after an accident; protection of Good Samaritans",
+      "text": "The driver must take the injured to the nearest hospital and inform the police (S.134). A Good Samaritan who helps an accident victim in good faith is not liable for any civil or criminal action and cannot be forced to disclose their identity or be a witness (S.134A).",
+      "annotation": "Hospitals cannot demand payment before giving emergency care to accident victims. Under the cashless treatment scheme, victims are entitled to cashless treatment up to a notified limit at designated hospitals during the golden hour period.",
+      "consequence": "Failure to report can be punished; Good Samaritans are protected.",
+      "keywords": ["good samaritan", "help injured", "hospital refused", "duty of driver", "golden hour"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-106",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Sections 106 and 281",
+      "title": "Death by negligence and rash driving",
+      "text": "Causing death by a rash or negligent act not amounting to culpable homicide is punishable with up to 5 years and fine (S.106(1)). Driving rashly or negligently on a public way so as to endanger life is punishable with up to 6 months and/or fine up to Rs 1,000 (S.281).",
+      "annotation": "Replaces IPC 304A and 279. S.106(2), a stricter punishment for hit-and-run drivers who flee without reporting, has been kept in abeyance after transporters' protests; check the current status.",
+      "consequence": "Up to 5 years and fine.",
+      "keywords": ["rash driving", "negligent driving", "death by negligence", "304a", "drunk driving"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Emergency care first", "details": "Call 112 / 108 ambulance. Hospitals must treat accident victims without demanding advance payment."},
+      {"title": "Inform police and get the FIR", "details": "Ensure an FIR is registered; note the vehicle number, driver details and witnesses. Ask for copies of the FIR, site plan and DAR."},
+      {"title": "Collect medical and expense records", "details": "Keep all bills, discharge summaries, disability certificates and, in death cases, the post-mortem report."},
+      {"title": "File the MACT claim within 6 months", "details": "File at the MACT with jurisdiction (place of accident, your residence or the defendant's). Claim medical costs, income loss, future prospects and non-pecuniary damages."},
+      {"title": "Hit-and-run", "details": "Apply to the Claims Enquiry Officer (SDM/Tehsildar) for compensation from the Motor Vehicle Accident Fund."},
+      {"title": "Settle or proceed", "details": "Insurers often settle at Lok Adalats; compare the offer with likely MACT compensation before agreeing."}
+    ],
+    "documents": [
+      {"name": "FIR and Detailed Accident Report", "why": "Establishes the accident and vehicle."},
+      {"name": "Medical bills, discharge summary, disability certificate", "why": "Quantifies loss."},
+      {"name": "Post-mortem report and death certificate", "why": "Death claims."},
+      {"name": "Income proof (salary slips, ITR) and age proof", "why": "Calculates loss of income/dependency."},
+      {"name": "Vehicle registration, insurance policy, driving licence (if available)", "why": "Identifies the insurer."},
+      {"name": "Legal heir documents", "why": "Who can claim in death cases."}
+    ],
+    "authorities": ["Police station", "Motor Accident Claims Tribunal", "Claims Enquiry Officer (hit-and-run)", "Insurance company", "Lok Adalat", "DLSA"],
+    "timelines": ["MACT claim within 6 months of the accident.", "Police to file the First Accident Report with MACT within 48 hours."],
+    "helplines": [
+      {"name": "Emergency", "number": "112", "url": "https://112.gov.in"},
+      {"name": "Ambulance", "number": "108", "url": ""},
+      {"name": "National Highway helpline", "number": "1033", "url": "https://nhai.gov.in"}
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "area": {
+    "id": "domestic_violence",
+    "name": "Domestic Violence, Dowry & Cruelty",
+    "description": "Protection of women from violence at home, dowry harassment, cruelty by husband or in-laws, right to residence and maintenance.",
+    "keywords": ["domestic violence", "husband beats", "in-laws", "in laws", "sasural", "dowry", "dahej", "cruelty", "498a", "harassment by husband", "thrown out", "matrimonial home", "protection order", "wife beating", "mother-in-law", "abuse at home", "shared household", "protection officer", "dowry death"],
+    "helpPlaces": ["police", "legal_aid", "court"]
+  },
+  "provisions": [
+    {
+      "id": "pwdva-3",
+      "act": "Protection of Women from Domestic Violence Act, 2005",
+      "section": "Section 3",
+      "title": "What counts as domestic violence",
+      "text": "Domestic violence includes physical abuse, sexual abuse, verbal and emotional abuse (insults, ridicule, name-calling, threats), and economic abuse (denying money, stridhan, or access to the shared household), as well as harassment for dowry. It applies to women in a domestic relationship: wives, live-in partners in a relationship in the nature of marriage, mothers, sisters, daughters, widows.",
+      "annotation": "This is a civil law: the aim is protection and relief, not punishment. A woman can use it alongside criminal remedies (BNS 85). Complaints can be against the husband and his relatives, including female relatives.",
+      "consequence": "Opens the remedies under Sections 18-22.",
+      "keywords": ["domestic violence", "abuse", "verbal abuse", "economic abuse", "live-in", "husband", "relatives"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "pwdva-12",
+      "act": "Protection of Women from Domestic Violence Act, 2005",
+      "section": "Sections 12, 9 and 10",
+      "title": "Applying to the Magistrate (through a Protection Officer)",
+      "text": "The aggrieved woman, a Protection Officer or anyone on her behalf can apply to the Magistrate for reliefs. The Protection Officer (S.9) helps prepare the Domestic Incident Report, arranges legal aid, medical help and shelter. Registered service providers (S.10) can also record the incident. The first hearing should ordinarily be within 3 days of receipt and the case disposed of within 60 days.",
+      "annotation": "Free legal aid is available. The application is filed in the Magistrate court where the woman resides, the respondent resides or the violence occurred.",
+      "consequence": "Court orders under Sections 18-23, including ex parte interim orders.",
+      "keywords": ["protection officer", "domestic incident report", "magistrate", "application", "file case"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "pwdva-17-19",
+      "act": "Protection of Women from Domestic Violence Act, 2005",
+      "section": "Sections 17, 18 and 19",
+      "title": "Right to residence, protection orders and residence orders",
+      "text": "Every woman in a domestic relationship has the right to reside in the shared household whether or not she has any right, title or interest in it, and cannot be evicted except by legal procedure (S.17). The Magistrate can pass protection orders stopping violence, contact, or alienation of assets (S.18) and residence orders restraining dispossession or directing alternate accommodation/rent (S.19).",
+      "annotation": "Satish Chander Ahuja v. Sneha Ahuja (2020): a shared household can include a house owned by the in-laws where the woman lived. Breach of a protection order is an offence under Section 31 (up to 1 year and/or fine up to Rs 20,000).",
+      "consequence": "Orders to stop violence and to keep or restore the woman in the home.",
+      "keywords": ["thrown out", "right to residence", "shared household", "eviction", "protection order", "residence order"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "pwdva-20-22",
+      "act": "Protection of Women from Domestic Violence Act, 2005",
+      "section": "Sections 20, 21 and 22",
+      "title": "Monetary relief, custody and compensation",
+      "text": "The Magistrate can order monetary relief for expenses and losses (medical costs, loss of earnings, maintenance for the woman and children) (S.20), temporary custody of children (S.21), and compensation for injuries including mental torture and emotional distress (S.22).",
+      "annotation": "Monetary relief under PWDVA can be claimed in addition to maintenance under BNSS 144; courts adjust amounts to avoid double recovery (Rajnesh v. Neha, 2020, which also requires disclosure affidavits of assets and income).",
+      "consequence": "Maintenance, compensation and child custody orders.",
+      "keywords": ["maintenance", "monetary relief", "compensation", "custody", "children", "expenses"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-85-86",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Sections 85 and 86",
+      "title": "Cruelty by husband or his relatives",
+      "text": "A husband or his relative who subjects a woman to cruelty is punishable with imprisonment up to 3 years and fine (S.85). Cruelty means wilful conduct likely to drive her to suicide or cause grave injury or danger to life, limb or health (mental or physical), or harassment to coerce her or her relatives to meet unlawful demands for property (S.86).",
+      "annotation": "Replaces IPC 498A. Cognizable and non-bailable. Many districts first refer complaints to a Family Welfare/mediation cell; courts have warned against automatic arrest (Arnesh Kumar, 2014) but genuine complaints must be investigated.",
+      "consequence": "Up to 3 years imprisonment and fine.",
+      "keywords": ["498a", "cruelty", "harassment", "dowry demand", "torture", "husband", "in-laws"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-80",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Section 80",
+      "title": "Dowry death",
+      "text": "Where a woman dies by burns, bodily injury or otherwise than in normal circumstances within 7 years of marriage, and it is shown she was subjected to cruelty or harassment for dowry soon before her death by her husband or his relatives, it is a dowry death, punishable with not less than 7 years and up to life imprisonment.",
+      "annotation": "Replaces IPC 304B. The law presumes the accused caused the dowry death once the ingredients are shown (BSA presumption).",
+      "consequence": "Minimum 7 years, up to life imprisonment.",
+      "keywords": ["dowry death", "burn", "unnatural death", "304b", "dahej hatya"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "dpa-3-4",
+      "act": "Dowry Prohibition Act, 1961",
+      "section": "Sections 3 and 4",
+      "title": "Giving, taking or demanding dowry",
+      "text": "Giving or taking dowry is punishable with at least 5 years imprisonment and a fine of at least Rs 15,000 or the value of the dowry, whichever is more (S.3). Demanding dowry directly or indirectly is punishable with 6 months to 2 years and fine up to Rs 10,000 (S.4). Gifts given voluntarily without demand and listed are not dowry.",
+      "annotation": "Dowry Prohibition Officers exist in each State. Stridhan (the woman's own gifts and jewellery) belongs to her and must be returned; withholding it may be criminal breach of trust.",
+      "consequence": "Minimum 5 years for giving/taking; up to 2 years for demanding.",
+      "keywords": ["dowry", "dahej", "demand", "stridhan", "gifts", "jewellery"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Ensure immediate safety", "details": "In danger call 112 or the Women Helpline 181. One Stop Centres (Sakhi) in every district give shelter, medical, police and legal help."},
+      {"title": "Record the violence", "details": "Get medical treatment and an MLC, photograph injuries, save threatening messages, and write down dates and incidents."},
+      {"title": "Contact the Protection Officer", "details": "Approach the district Protection Officer (Women & Child Development office) or a service provider to prepare a Domestic Incident Report (DIR)."},
+      {"title": "File under the DV Act", "details": "File an application under Section 12 before the Magistrate for protection, residence, monetary relief and custody. Ask for interim ex parte orders if urgent."},
+      {"title": "Criminal complaint if needed", "details": "For cruelty or dowry harassment, file a complaint at the police station or Mahila police station under BNS Section 85 / Dowry Prohibition Act."},
+      {"title": "Claim maintenance and stridhan", "details": "Apply for maintenance (BNSS 144 or the DV Act) and demand return of stridhan in writing."},
+      {"title": "Get a free lawyer", "details": "Women are entitled to free legal aid regardless of income (Legal Services Authorities Act, S.12). Contact the DLSA or call 15100."}
+    ],
+    "documents": [
+      {"name": "Marriage certificate / wedding photos", "why": "Proves the domestic relationship."},
+      {"name": "Medical records and MLC", "why": "Proves physical abuse."},
+      {"name": "Messages, call recordings, photos", "why": "Evidence of abuse and dowry demands."},
+      {"name": "List of stridhan and gifts", "why": "For return of stridhan and dowry claims."},
+      {"name": "Income proof of husband (salary slips, ITR, property)", "why": "For fixing maintenance."},
+      {"name": "Children's birth certificates and school records", "why": "For custody and child maintenance."}
+    ],
+    "authorities": ["Protection Officer (District Women & Child Development office)", "Judicial Magistrate First Class", "Police station / Mahila thana / Crime Against Women cell", "One Stop Centre (Sakhi)", "District Legal Services Authority"],
+    "timelines": ["DV Act first hearing ordinarily within 3 days; disposal within 60 days.", "Dowry death presumption applies to deaths within 7 years of marriage."],
+    "helplines": [
+      {"name": "Women Helpline", "number": "181", "url": "https://wcd.nic.in"},
+      {"name": "Emergency", "number": "112", "url": "https://112.gov.in"},
+      {"name": "National Commission for Women (WhatsApp)", "number": "7217735372", "url": "https://ncw.nic.in"}
+    ]
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "area": {
+    "id": "cyber",
+    "name": "Cyber Crime & Online Fraud",
+    "description": "UPI/online banking fraud, hacking, fake profiles, online harassment, sextortion, morphed images, identity theft and data misuse.",
+    "keywords": ["cyber", "online fraud", "upi fraud", "upi", "otp", "scam", "phishing", "hacked", "hacking", "fake profile", "instagram", "facebook", "whatsapp", "morphed", "sextortion", "blackmail", "nude", "private photos", "identity theft", "loan app", "kyc fraud", "money debited", "unauthorised transaction", "online harassment", "trolling", "digital arrest", "cyber cell", "data leak", "personal data"],
+    "helpPlaces": ["police", "legal_aid"]
+  },
+  "provisions": [
+    {
+      "id": "ita-66c-66d",
+      "act": "Information Technology Act, 2000",
+      "section": "Sections 66C and 66D",
+      "title": "Identity theft and cheating by personation online",
+      "text": "Fraudulently using another person's password, digital signature or other unique identification feature is punishable with up to 3 years and fine up to Rs 1 lakh (S.66C). Cheating by personation using a computer resource or communication device (e.g. posing as a bank official, fake customer care, 'digital arrest' calls) is punishable with up to 3 years and fine up to Rs 1 lakh (S.66D).",
+      "annotation": "Usually filed along with BNS 318 (cheating) and 319 (cheating by personation). Speed matters: report within the first hours ('golden hour') on 1930 so the money can be frozen in the recipient's account.",
+      "consequence": "Up to 3 years and fine up to Rs 1 lakh.",
+      "keywords": ["identity theft", "personation", "otp fraud", "fake customer care", "digital arrest", "upi fraud", "phishing"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "ita-66e-67",
+      "act": "Information Technology Act, 2000",
+      "section": "Sections 66E, 67 and 67A",
+      "title": "Privacy violation and publishing obscene or sexually explicit material",
+      "text": "Capturing or publishing images of a person's private area without consent is punishable with up to 3 years and/or fine up to Rs 2 lakh (S.66E). Publishing or transmitting obscene material electronically is punishable with up to 3 years and fine up to Rs 5 lakh on first conviction (S.67); sexually explicit material, up to 5 years and fine up to Rs 10 lakh (S.67A).",
+      "annotation": "For sextortion or leaked/morphed intimate images, also report on cybercrime.gov.in (women/child section can be anonymous), ask the platform to remove it (intermediaries must remove such content within 24 hours of a complaint under IT Rules 2021, Rule 3(2)(b)), and invoke BNS 77 (voyeurism) and 78 (stalking) where relevant.",
+      "consequence": "Up to 3-5 years and heavy fines.",
+      "keywords": ["morphed photos", "nude", "private photos", "sextortion", "obscene", "leaked video", "revenge porn"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "ita-43-66",
+      "act": "Information Technology Act, 2000",
+      "section": "Sections 43 and 66",
+      "title": "Hacking and damage to computer systems",
+      "text": "Accessing a computer, account or network without permission, downloading data, introducing viruses or damaging data makes the person liable to pay compensation (S.43). Doing so dishonestly or fraudulently is an offence punishable with up to 3 years and/or fine up to Rs 5 lakh (S.66).",
+      "annotation": "Compensation claims up to Rs 5 crore go to the State IT Adjudicating Officer (usually the IT Secretary) under S.46. Secure the account first: change passwords, enable two-factor authentication, inform contacts.",
+      "consequence": "Compensation; up to 3 years and fine.",
+      "keywords": ["hacked", "hacking", "account hacked", "unauthorised access", "virus", "data stolen"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "rbi-liability",
+      "act": "RBI Circular on Customer Protection - Limiting Liability in Unauthorised Electronic Banking Transactions (2017)",
+      "section": "Paras 6-9",
+      "title": "Your liability for unauthorised bank/UPI transactions",
+      "text": "If an unauthorised electronic transaction happens due to the bank's fault, or a third-party breach and you report within 3 working days, your liability is zero. If you report within 4 to 7 working days, your liability is limited (generally Rs 5,000 to Rs 25,000 depending on account type). If the loss is due to your negligence (e.g. sharing OTP/PIN), you bear the loss until you report it. The bank must credit the amount (shadow reversal) within 10 working days of notification and resolve within 90 days.",
+      "annotation": "Report to your bank immediately by its official helpline or app and get a complaint reference. If the bank does not resolve within 30 days, complain to the RBI Ombudsman (cms.rbi.org.in).",
+      "consequence": "Refund of the fraud amount in many cases.",
+      "keywords": ["unauthorised transaction", "money debited", "bank fraud", "refund", "card fraud", "upi fraud", "zero liability"],
+      "sourceUrl": "https://www.rbi.org.in"
+    },
+    {
+      "id": "bns-78",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Section 78",
+      "title": "Stalking, including online monitoring",
+      "text": "A man who follows or contacts a woman repeatedly despite clear disinterest, or monitors her use of the internet, email or electronic communication, commits stalking. Punishment: up to 3 years and fine on first conviction; up to 5 years and fine on subsequent conviction.",
+      "annotation": "Replaces IPC 354D. Keep logs of messages, new account IDs and call records. Block and report on the platform after saving evidence.",
+      "consequence": "Up to 3 years (first), 5 years (repeat) and fine.",
+      "keywords": ["stalking", "online harassment", "following", "repeated messages", "cyber stalking"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "dpdp-11-13",
+      "act": "Digital Personal Data Protection Act, 2023",
+      "section": "Sections 6, 11, 12, 13",
+      "title": "Rights over your personal data",
+      "text": "Personal data may be processed only with free, specific, informed consent or for certain legitimate uses (S.6). You have the right to get a summary of your data and its processing (S.11), to correction, completion and erasure (S.12), and to grievance redressal by the company's grievance officer before approaching the Data Protection Board (S.13).",
+      "annotation": "The DPDP Rules, 2025 bring obligations into force in phases; check which provisions apply on the date of your complaint. For misuse of data by loan apps, also report to the RBI Sachet portal and cybercrime.gov.in.",
+      "consequence": "Board can impose penalties up to Rs 250 crore on companies.",
+      "keywords": ["personal data", "data leak", "privacy", "delete my data", "loan app", "consent"],
+      "sourceUrl": "https://www.meity.gov.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Act within the golden hour (money fraud)", "details": "Call 1930 immediately or report on cybercrime.gov.in to freeze the money trail. Also call your bank to block the card/UPI and raise a dispute."},
+      {"title": "Preserve evidence", "details": "Take screenshots of messages, transaction IDs, UPI IDs, phone numbers, URLs and profile links. Do not delete chats or reset the phone."},
+      {"title": "File the complaint", "details": "Register on cybercrime.gov.in (anonymous reporting available for crimes against women/children) and visit the cyber police station for an FIR."},
+      {"title": "Get content removed", "details": "Report the profile/post to the platform's grievance officer; they must act on intimate-image complaints within 24 hours. You can escalate to the Grievance Appellate Committee."},
+      {"title": "Escalate bank issues", "details": "If the bank does not refund or respond within 30 days, complain to the RBI Integrated Ombudsman at cms.rbi.org.in."},
+      {"title": "Block lost/stolen phones", "details": "Use the CEIR portal (Sanchar Saathi) to block the IMEI, and Chakshu to report suspected fraud communication."}
+    ],
+    "documents": [
+      {"name": "Bank statement showing the transactions", "why": "Proves the loss and transaction IDs."},
+      {"name": "Screenshots of chats, calls, SMS, profile links", "why": "Identifies the fraudster/harasser."},
+      {"name": "1930 / cybercrime.gov.in acknowledgement number", "why": "Needed by bank and police."},
+      {"name": "Bank complaint reference", "why": "Starts the RBI liability timeline."},
+      {"name": "ID proof", "why": "Required for the FIR."}
+    ],
+    "authorities": ["National Cyber Crime Helpline 1930", "Cyber police station / cyber cell", "Your bank's grievance officer", "RBI Integrated Ombudsman", "Platform grievance officer / Grievance Appellate Committee", "State IT Adjudicating Officer"],
+    "timelines": ["Report unauthorised banking transactions within 3 working days for zero liability.", "Platforms must remove intimate images within 24 hours of complaint.", "Bank must resolve within 90 days; Ombudsman after 30 days of no reply."],
+    "helplines": [
+      {"name": "National Cyber Crime Helpline", "number": "1930", "url": "https://cybercrime.gov.in"},
+      {"name": "Sanchar Saathi (CEIR, Chakshu)", "number": "", "url": "https://sancharsaathi.gov.in"},
+      {"name": "RBI Complaint Management System", "number": "14448", "url": "https://cms.rbi.org.in"}
+    ]
+  }
+}

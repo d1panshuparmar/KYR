@@ -1,0 +1,78 @@
+{
+  "area": {
+    "id": "banking_cheque",
+    "name": "Cheque Bounce, Loans & Banking",
+    "description": "Dishonoured cheques, money recovery, loan recovery harassment and complaints against banks and NBFCs.",
+    "keywords": ["cheque bounce", "cheque bounced", "cheque dishonour", "138", "money not returned", "loan", "borrowed money", "recovery agent", "emi", "bank complaint", "nbfc", "credit card", "loan harassment", "bank ombudsman", "udhar", "paise wapas", "lent money", "promissory note", "cibil"],
+    "helpPlaces": ["court", "lawyer", "legal_aid"]
+  },
+  "provisions": [
+    {
+      "id": "nia-138",
+      "act": "Negotiable Instruments Act, 1881",
+      "section": "Section 138",
+      "title": "Dishonour of cheque for insufficient funds",
+      "text": "If a cheque issued to discharge a legally enforceable debt is returned unpaid (insufficient funds, exceeds arrangement, account closed, stop payment), it is an offence if: the cheque was presented within its validity (3 months); the payee sends a written demand notice within 30 days of receiving the return memo; and the drawer fails to pay within 15 days of receiving the notice. Punishment: up to 2 years and/or fine up to twice the cheque amount.",
+      "annotation": "The notice is the most important step: send it by registered post/speed post (and email/WhatsApp) to all addresses. 'Stop payment' and 'signature mismatch' returns can also attract Section 138 if the account lacked funds or the intent was to avoid payment.",
+      "consequence": "Up to 2 years and/or fine up to twice the cheque amount.",
+      "keywords": ["cheque bounce", "dishonour", "insufficient funds", "legal notice", "return memo", "138"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "nia-142-143a",
+      "act": "Negotiable Instruments Act, 1881",
+      "section": "Sections 142, 143A, 147",
+      "title": "Filing the cheque case, interim compensation and settlement",
+      "text": "The complaint must be filed within one month after the 15-day payment period expires, in the court where the payee's bank branch is located (S.142). The court may order the drawer to pay interim compensation up to 20% of the cheque amount (S.143A). The offence is compoundable: the parties can settle at any stage (S.147).",
+      "annotation": "Delay in filing can be condoned for sufficient cause. Many cheque cases are settled in Lok Adalats. A civil suit for recovery (Order XXXVII CPC summary suit) can be filed in parallel.",
+      "consequence": "Interim compensation; conviction or settlement.",
+      "keywords": ["complaint", "cheque case", "interim compensation", "compounding", "settlement", "jurisdiction"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "cpc-o37",
+      "act": "Code of Civil Procedure, 1908 / Limitation Act, 1963",
+      "section": "Order XXXVII CPC; Articles 19-21 & 35 Limitation Act",
+      "title": "Recovering money lent: summary suit and limitation",
+      "text": "Claims based on written contracts, promissory notes, cheques or bills can be filed as a summary suit, where the defendant must get leave to defend, speeding up recovery (Order XXXVII). A suit for recovery of money lent must generally be filed within 3 years from when the loan was paid or payment was due (Limitation Act).",
+      "annotation": "A written acknowledgement of debt signed by the borrower before limitation expires restarts the 3-year period (Limitation Act S.18). Keep proof of the transfer (bank statement) and any messages admitting the debt.",
+      "consequence": "Decree for recovery with interest.",
+      "keywords": ["money lent", "recovery suit", "borrowed money", "promissory note", "limitation", "udhar"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "rbi-ios",
+      "act": "Reserve Bank - Integrated Ombudsman Scheme, 2021 and Fair Practices Code",
+      "section": "Integrated Ombudsman Scheme; recovery-agent directions",
+      "title": "Complaints against banks, NBFCs and payment apps; recovery agent harassment",
+      "text": "If a regulated entity (bank, NBFC, payment system) does not resolve your complaint within 30 days or rejects it, you can complain to the RBI Ombudsman within one year of the entity's reply, free of cost, online at cms.rbi.org.in. RBI guidelines bar recovery agents from intimidation, calling before 8 am or after 7 pm, abusive language and harassment of family or friends.",
+      "annotation": "The Ombudsman can award compensation for loss and up to Rs 1 lakh for harassment and mental anguish. Threats by recovery agents can also be reported to police (BNS 351 criminal intimidation).",
+      "consequence": "Ombudsman award binding on the bank if accepted by you.",
+      "keywords": ["bank ombudsman", "recovery agent", "loan harassment", "nbfc", "credit card", "bank complaint", "rbi"],
+      "sourceUrl": "https://cms.rbi.org.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Keep the return memo", "details": "Collect the cheque return memo from your bank; note the date you received it."},
+      {"title": "Send legal notice within 30 days", "details": "Send a written demand notice to the drawer within 30 days of the return memo, demanding payment within 15 days. Use registered/speed post and keep tracking proof."},
+      {"title": "Wait 15 days", "details": "Count 15 days from when the drawer received the notice (or refused it)."},
+      {"title": "File the complaint within one month", "details": "File the Section 138 complaint in the Magistrate court with jurisdiction over your bank branch, with affidavit and documents. Ask for interim compensation under S.143A."},
+      {"title": "Try settlement", "details": "Cheque cases are compoundable; Lok Adalat settlements are final and free."},
+      {"title": "Banking complaints", "details": "Complain to the bank's grievance officer, then to RBI CMS (cms.rbi.org.in, 14448) after 30 days."}
+    ],
+    "documents": [
+      {"name": "Original cheque and return memo", "why": "Core evidence for Section 138."},
+      {"name": "Copy of legal notice and postal receipts/tracking", "why": "Proves statutory notice."},
+      {"name": "Proof of debt (agreement, bank transfer, invoice, messages)", "why": "Shows a legally enforceable debt."},
+      {"name": "Bank statement", "why": "Shows presentation and dishonour."},
+      {"name": "Bank complaint reference / reply", "why": "Needed for the RBI Ombudsman."}
+    ],
+    "authorities": ["Judicial Magistrate / Metropolitan Magistrate (S.138)", "Civil court (summary suit)", "Lok Adalat", "Bank grievance officer", "RBI Integrated Ombudsman"],
+    "timelines": ["Cheque valid for 3 months from date.", "Notice within 30 days of return memo; 15 days to pay; complaint within 1 month after that.", "RBI complaint after 30 days of bank's non-response, within 1 year of reply."],
+    "helplines": [
+      {"name": "RBI Complaint Management System", "number": "14448", "url": "https://cms.rbi.org.in"},
+      {"name": "NALSA legal aid", "number": "15100", "url": "https://nalsa.gov.in"}
+    ]
+  }
+}

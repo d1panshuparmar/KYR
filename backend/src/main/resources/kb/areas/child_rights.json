@@ -1,0 +1,89 @@
+{
+  "area": {
+    "id": "child_rights",
+    "name": "Child Rights & Child Protection",
+    "description": "Sexual abuse of children (POCSO), child labour, child marriage, right to free education and children in need of care.",
+    "keywords": ["child", "minor", "pocso", "child abuse", "child sexual abuse", "molested child", "child labour", "child marriage", "school admission", "rte", "right to education", "school fees", "missing child", "juvenile", "bal vivah", "beta", "beti", "daughter abused", "student"],
+    "helpPlaces": ["police", "legal_aid", "government_office"]
+  },
+  "provisions": [
+    {
+      "id": "pocso-4-8",
+      "act": "Protection of Children from Sexual Offences Act, 2012",
+      "section": "Sections 3-12",
+      "title": "Sexual offences against children",
+      "text": "POCSO covers penetrative sexual assault, aggravated penetrative sexual assault, sexual assault (touching with sexual intent), sexual harassment and use of a child for pornography, for all children below 18, regardless of gender. Penetrative sexual assault carries at least 10 years (at least 20 years if the child is below 16) (S.4); sexual assault carries 3 to 5 years (S.8).",
+      "annotation": "Consent of a person below 18 is irrelevant. Attorney General v. Satish (2021): 'skin to skin' contact is not required for sexual assault.",
+      "consequence": "Severe minimum sentences; special courts.",
+      "keywords": ["pocso", "child sexual abuse", "molested", "minor abused", "touching child", "child pornography"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "pocso-19-24",
+      "act": "Protection of Children from Sexual Offences Act, 2012",
+      "section": "Sections 19-24, 33",
+      "title": "Mandatory reporting and child-friendly procedure",
+      "text": "Anyone who knows or suspects an offence must report it to the Special Juvenile Police Unit or local police (S.19); failure to report is punishable (S.21). The child's statement is recorded at the child's residence or a place of their choice by a woman officer not in uniform where possible (S.24). The child's identity must never be disclosed (S.23). The Special Court must keep the trial child-friendly and avoid repeated questioning (S.33).",
+      "annotation": "The police must inform the Child Welfare Committee within 24 hours and arrange medical care. Free legal aid and a support person can be requested for the child; interim compensation can be ordered (Rule 9).",
+      "consequence": "Up to 6 months / fine for not reporting; up to 1 year / fine for disclosing identity.",
+      "keywords": ["report abuse", "mandatory reporting", "child statement", "identity of child", "special court"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "pcma-9-11",
+      "act": "Prohibition of Child Marriage Act, 2006",
+      "section": "Sections 3, 9, 10, 11, 13",
+      "title": "Child marriage",
+      "text": "Marriage of a girl below 18 or a boy below 21 is a child marriage. It is voidable at the option of the child within 2 years of attaining majority (S.3). Performing, conducting or promoting a child marriage is punishable with up to 2 years rigorous imprisonment and fine up to Rs 1 lakh (S.10, 11). The Magistrate can issue an injunction to stop a child marriage (S.13).",
+      "annotation": "Contact the Child Marriage Prohibition Officer, police or 1098 before the marriage; an injunction makes any marriage in violation void.",
+      "consequence": "Up to 2 years RI and fine up to Rs 1 lakh.",
+      "keywords": ["child marriage", "bal vivah", "underage marriage", "stop marriage"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "rte-12",
+      "act": "Right of Children to Free and Compulsory Education Act, 2009",
+      "section": "Sections 3, 12, 13, 17",
+      "title": "Free education and 25% private school seats",
+      "text": "Every child aged 6 to 14 has the right to free and compulsory education in a neighbourhood school (S.3). Private unaided schools must admit at least 25% of class I (or pre-primary) students from weaker and disadvantaged groups free of cost (S.12(1)(c)). No capitation fee or screening test for admission (S.13), and no physical punishment or mental harassment (S.17).",
+      "annotation": "Admission under the 25% quota is through the State's online RTE portal. Complaints go to the local authority / Block Education Officer and the State Commission for Protection of Child Rights.",
+      "consequence": "Penalties for capitation fees (up to 10 times the fee) and screening.",
+      "keywords": ["rte", "school admission", "25% quota", "ews admission", "free education", "school punishment", "capitation"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "clpra-3",
+      "act": "Child and Adolescent Labour (Prohibition and Regulation) Act, 1986",
+      "section": "Sections 3, 3A, 14",
+      "title": "Child labour",
+      "text": "Employing children below 14 in any occupation is prohibited, except helping family enterprises after school hours and as child artists under conditions (S.3). Adolescents aged 14 to 18 cannot be employed in hazardous occupations (S.3A). Employers face imprisonment of 6 months to 2 years and/or fine of Rs 20,000 to Rs 50,000 (S.14).",
+      "annotation": "Report on the PENCIL portal or call 1098; rescued children are produced before the Child Welfare Committee for rehabilitation.",
+      "consequence": "6 months to 2 years and/or fine.",
+      "keywords": ["child labour", "child working", "dhaba", "factory child", "domestic help child"],
+      "sourceUrl": "https://pencil.gov.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Protect the child now", "details": "If the child is in danger call 112 or Childline 1098. Take the child for medical care; examination of a girl child is done by a woman doctor."},
+      {"title": "Report to police / SJPU", "details": "Report to the police or Special Juvenile Police Unit; reporting is mandatory under POCSO. Ask for a copy of the FIR."},
+      {"title": "Child Welfare Committee", "details": "The police will inform the CWC within 24 hours; the CWC can arrange a support person, shelter and counselling."},
+      {"title": "Legal aid and compensation", "details": "Ask the DLSA for a free lawyer and interim compensation for the child."},
+      {"title": "Protect identity", "details": "Do not share the child's name, photo, school or address on social media."},
+      {"title": "Education and labour issues", "details": "For RTE admission or school harassment complain to the Block/District Education Officer or SCPCR; for child labour use the PENCIL portal or 1098."}
+    ],
+    "documents": [
+      {"name": "Child's age proof (birth certificate, school record)", "why": "Determines application of POCSO/child laws."},
+      {"name": "Medical examination report", "why": "Medical evidence."},
+      {"name": "FIR copy", "why": "Needed for compensation and support."},
+      {"name": "Messages/photos (do not forward)", "why": "Evidence; hand over to police."}
+    ],
+    "authorities": ["Police / Special Juvenile Police Unit", "Child Welfare Committee", "Special (POCSO) Court", "District Child Protection Unit", "State/National Commission for Protection of Child Rights", "Block/District Education Officer"],
+    "timelines": ["Police must inform the CWC within 24 hours.", "POCSO trial should ideally be completed within one year of cognizance."],
+    "helplines": [
+      {"name": "Childline", "number": "1098", "url": "https://www.childlineindia.org"},
+      {"name": "NCPCR POCSO e-box", "number": "", "url": "https://ncpcr.gov.in"},
+      {"name": "Emergency", "number": "112", "url": "https://112.gov.in"}
+    ]
+  }
+}

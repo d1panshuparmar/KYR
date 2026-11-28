@@ -1,0 +1,65 @@
+{
+  "area": {
+    "id": "senior_citizens",
+    "name": "Senior Citizens & Parents' Rights",
+    "description": "Maintenance from children, abandonment, elder abuse and recovering property transferred to children who stop caring.",
+    "keywords": ["senior citizen", "old age", "elderly", "parents", "son not taking care", "children not caring", "old parents", "abandoned", "maintenance tribunal", "elder abuse", "property transferred to son", "gift deed cancel", "bujurg", "budhapa", "mother father", "pension elderly"],
+    "helpPlaces": ["government_office", "legal_aid", "police"]
+  },
+  "provisions": [
+    {
+      "id": "mwpsc-4-5",
+      "act": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+      "section": "Sections 4, 5 and 9",
+      "title": "Maintenance from children or relatives",
+      "text": "A senior citizen (60+) or parent unable to maintain themselves can claim maintenance from adult children or grandchildren; a childless senior citizen can claim from relatives who will inherit their property (S.4). The application is made to the Maintenance Tribunal (headed by the SDM), which should decide within 90 days and can order interim maintenance (S.5). The maximum monthly maintenance is currently Rs 10,000 (S.9).",
+      "annotation": "Lawyers are not allowed to appear before the Tribunal (S.17), so the process is quick and cheap. Non-payment can lead to imprisonment of up to one month per default.",
+      "consequence": "Monthly maintenance order enforceable like a court order.",
+      "keywords": ["maintenance", "parents maintenance", "children not paying", "tribunal", "sdm"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "mwpsc-23",
+      "act": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+      "section": "Section 23",
+      "title": "Cancelling property transfers made in return for care",
+      "text": "If a senior citizen transfers property by gift or otherwise on the condition that the transferee will provide basic amenities and physical needs, and the transferee fails to do so, the transfer is deemed to be made by fraud or coercion and the Tribunal can declare it void.",
+      "annotation": "Sudesh Chhikara v. Ramti Devi (2022): the condition of care must be shown, either expressly or from circumstances. The Tribunal can also order eviction of children or relatives from the senior citizen's property (S.Vanitha v. DC Bengaluru, 2020, cautions that this must be balanced with a daughter-in-law's right of residence).",
+      "consequence": "Gift deed / transfer declared void; property restored.",
+      "keywords": ["gift deed", "property transferred", "cancel transfer", "son took property", "evict son"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "mwpsc-24",
+      "act": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+      "section": "Section 24",
+      "title": "Abandonment of a senior citizen is a crime",
+      "text": "Anyone having the care of a senior citizen who leaves them in any place with the intention of wholly abandoning them is punishable with up to 3 months imprisonment and/or fine up to Rs 5,000.",
+      "annotation": "Report to the police; elder abuse involving violence can also be prosecuted under BNS (hurt, criminal intimidation).",
+      "consequence": "Up to 3 months and/or fine.",
+      "keywords": ["abandoned", "left alone", "thrown out", "abandonment", "elder abuse"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Call Elderline 14567", "details": "The national helpline for senior citizens offers information, legal guidance, emotional support and rescue in abuse cases."},
+      {"title": "Apply to the Maintenance Tribunal", "details": "Submit a simple application to the SDM office (Maintenance Tribunal) naming the children/relatives and your needs. NGOs or anyone authorised can file for you."},
+      {"title": "Ask for interim maintenance", "details": "The Tribunal can order interim maintenance while the case is pending."},
+      {"title": "Challenge property transfers", "details": "If you gifted property to children who now neglect you, apply under Section 23 to declare the transfer void."},
+      {"title": "Police help", "details": "Many cities have senior citizen cells; register with your local police station for regular check-ins."}
+    ],
+    "documents": [
+      {"name": "Age proof", "why": "Shows you are a senior citizen (60+)."},
+      {"name": "Details of children/relatives and their income", "why": "To fix maintenance."},
+      {"name": "Your income and expense details, medical bills", "why": "Shows need."},
+      {"name": "Gift deed / transfer documents", "why": "For Section 23 claims."}
+    ],
+    "authorities": ["Maintenance Tribunal (SDM)", "Appellate Tribunal (District Magistrate)", "Police station / Senior citizen cell", "District Social Welfare Officer", "DLSA"],
+    "timelines": ["Tribunal should decide within 90 days of notice (extendable by 30 days).", "Appeal to the Appellate Tribunal within 60 days."],
+    "helplines": [
+      {"name": "Elderline", "number": "14567", "url": "https://elderline.dosje.gov.in"},
+      {"name": "Emergency", "number": "112", "url": "https://112.gov.in"}
+    ]
+  }
+}
