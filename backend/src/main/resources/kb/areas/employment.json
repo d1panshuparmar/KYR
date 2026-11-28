@@ -1,0 +1,102 @@
+{
+  "area": {
+    "id": "employment",
+    "name": "Employment, Wages & Workplace Harassment",
+    "description": "Unpaid salary, minimum wages, wrongful termination, gratuity, PF, maternity benefit and sexual harassment at the workplace (POSH).",
+    "keywords": ["salary", "wages", "unpaid salary", "salary not paid", "employer", "company", "job", "fired", "terminated", "termination", "dismissed", "resignation", "notice period", "gratuity", "pf", "provident fund", "epf", "minimum wage", "overtime", "maternity", "boss", "workplace", "sexual harassment at work", "posh", "internal committee", "labour", "naukri", "tankhwah", "full and final", "relieving letter", "layoff", "retrenchment"],
+    "helpPlaces": ["labour_office", "legal_aid", "court"]
+  },
+  "provisions": [
+    {
+      "id": "cow-17",
+      "act": "Code on Wages, 2019",
+      "section": "Section 17",
+      "title": "Time limit for payment of wages",
+      "text": "Wages must be paid within the fixed wage period: daily wages at the end of the shift, weekly wages before the weekend holiday, fortnightly wages within 2 days of the fortnight, and monthly wages by the 7th of the following month. When an employee is removed, dismissed, retrenched or resigns, all dues must be paid within 2 working days.",
+      "annotation": "The Code on Wages consolidates the Payment of Wages Act, Minimum Wages Act, Payment of Bonus Act and Equal Remuneration Act; the labour codes were brought into force in November 2025, so check your State's rules. Unauthorised deductions are limited (S.18).",
+      "consequence": "Claim for wages plus compensation before the authority; penalties on the employer.",
+      "keywords": ["salary not paid", "delay", "wages", "full and final", "resignation dues", "monthly salary", "deductions"],
+      "sourceUrl": "https://labour.gov.in"
+    },
+    {
+      "id": "cow-45",
+      "act": "Code on Wages, 2019",
+      "section": "Section 45",
+      "title": "Claims for unpaid or short-paid wages",
+      "text": "Claims for unpaid wages, less than minimum wages, unequal pay or illegal deductions can be filed before the authority appointed by the appropriate Government (usually an officer of the Labour Department), which can order payment of the amount due along with compensation as provided in the Code. Claims must generally be filed within three years.",
+      "annotation": "Unions or Inspector-cum-Facilitators can file on behalf of workers. Keep evidence of employment even without an appointment letter: bank credits, attendance, ID card, chats with the employer.",
+      "consequence": "Order to pay wages with compensation.",
+      "keywords": ["wage claim", "labour commissioner", "complaint", "unpaid", "minimum wage", "claim authority"],
+      "sourceUrl": "https://labour.gov.in"
+    },
+    {
+      "id": "irc-termination",
+      "act": "Industrial Relations Code, 2020",
+      "section": "Section 70 (Chapter IX) and Chapter X",
+      "title": "Retrenchment, notice and compensation for workers",
+      "text": "A worker in continuous service of at least one year cannot be retrenched unless given one month's written notice (or wages in lieu) and retrenchment compensation of 15 days' average pay for every completed year of service. Establishments with 300 or more workers need prior government permission for lay-off, retrenchment or closure. Individual disputes over discharge or dismissal can be raised before the conciliation officer and then the Industrial Tribunal.",
+      "annotation": "Applies to 'workers'; managerial and supervisory staff earning above the threshold are not 'workers' and must rely on their employment contract (civil suit, notice-period pay). Re-skilling fund contributions apply on retrenchment.",
+      "consequence": "Reinstatement and back wages, or compensation, if termination is illegal.",
+      "keywords": ["terminated", "fired", "retrenchment", "dismissal", "layoff", "notice pay", "wrongful termination"],
+      "sourceUrl": "https://labour.gov.in"
+    },
+    {
+      "id": "css-gratuity",
+      "act": "Code on Social Security, 2020",
+      "section": "Section 53",
+      "title": "Gratuity",
+      "text": "An employee who has rendered continuous service of at least 5 years is entitled to gratuity on superannuation, retirement, resignation, death or disablement at the rate of 15 days' wages for every completed year. The 5-year condition does not apply on death or disablement, and fixed-term employees get pro-rata gratuity.",
+      "annotation": "Replaces the Payment of Gratuity Act, 1972. Apply in writing to the employer; if not paid, approach the Controlling Authority (Labour Department).",
+      "consequence": "Gratuity with interest for delay.",
+      "keywords": ["gratuity", "5 years", "retirement", "resignation benefits"],
+      "sourceUrl": "https://labour.gov.in"
+    },
+    {
+      "id": "posh-4-9",
+      "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+      "section": "Sections 2(n), 3, 4, 6, 9",
+      "title": "Sexual harassment at the workplace and the Internal Committee",
+      "text": "Sexual harassment includes unwelcome physical contact, demands for sexual favours, sexually coloured remarks, showing pornography and any other unwelcome sexual conduct, including implied threats about employment. Every employer with 10 or more employees must constitute an Internal Committee (S.4); otherwise the Local Committee of the district handles complaints (S.6). A written complaint must be made within 3 months of the incident (extendable by 3 months) (S.9).",
+      "annotation": "Covers all women (employees, interns, visitors, domestic workers) and workplaces including homes and travel for work. The inquiry should finish within 90 days (S.11). Interim relief such as transfer or leave is available (S.12). Criminal complaints (BNS 75 sexual harassment, 79) can be filed in parallel.",
+      "consequence": "Disciplinary action, compensation for the woman; employer penalty up to Rs 50,000 for non-compliance (S.26).",
+      "keywords": ["sexual harassment", "posh", "internal committee", "icc", "workplace harassment", "boss harassment", "local committee"],
+      "sourceUrl": "https://shebox.wcd.gov.in"
+    },
+    {
+      "id": "css-maternity",
+      "act": "Code on Social Security, 2020",
+      "section": "Chapter VI (Sections 59-83)",
+      "title": "Maternity benefit",
+      "text": "A woman who has worked at least 80 days in the 12 months before the expected delivery is entitled to 26 weeks of paid maternity leave (12 weeks from the third child; 12 weeks for adopting or commissioning mothers of a child below 3 months). Dismissal during maternity leave is prohibited. Establishments with 50 or more employees must provide crèche facilities.",
+      "annotation": "Replaces the Maternity Benefit Act, 1961. Complaints go to the Inspector-cum-Facilitator.",
+      "consequence": "Paid leave; penalties for employers who deny it or dismiss the woman.",
+      "keywords": ["maternity", "pregnancy", "maternity leave", "fired pregnant"],
+      "sourceUrl": "https://labour.gov.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Write to the employer", "details": "Send an email or letter to HR/management stating the dues (salary months, amounts, gratuity) or the grievance, and ask for payment within 7 days."},
+      {"title": "Collect proof of employment", "details": "Appointment letter, salary slips, bank statements, attendance, ID card, emails/chats. These matter if there is no written contract."},
+      {"title": "Approach the Labour Department", "details": "File a claim/complaint with the Labour Commissioner or Inspector-cum-Facilitator of your district (many States accept online complaints). For PF, use the EPFiGMS portal."},
+      {"title": "Conciliation and Industrial Tribunal", "details": "For termination disputes, the conciliation officer tries settlement; if that fails, the dispute goes to the Industrial Tribunal."},
+      {"title": "Sexual harassment", "details": "Submit a written complaint to the Internal Committee within 3 months, or to the district Local Committee; you can also use the SHe-Box portal. File a police complaint for criminal acts."},
+      {"title": "Legal aid", "details": "Industrial workmen are entitled to free legal aid. Contact the DLSA or call 15100."}
+    ],
+    "documents": [
+      {"name": "Appointment letter / offer letter / contract", "why": "Shows terms of employment."},
+      {"name": "Salary slips and bank statements", "why": "Proves salary and unpaid months."},
+      {"name": "Attendance records, ID card, emails", "why": "Proves employment when there is no contract."},
+      {"name": "Termination / resignation letter and relieving letter", "why": "Starts the 2-working-day dues timeline."},
+      {"name": "UAN / PF account details", "why": "For PF and pension claims."},
+      {"name": "Written complaint and evidence of harassment", "why": "POSH inquiry."}
+    ],
+    "authorities": ["Labour Commissioner / Inspector-cum-Facilitator", "Conciliation Officer", "Industrial Tribunal", "EPFO (PF grievances)", "Internal Committee / Local Committee (POSH)", "Civil court (non-workmen contracts)"],
+    "timelines": ["Final dues within 2 working days of exit (Code on Wages S.17).", "POSH complaint within 3 months of the incident (extendable by 3 months).", "Wage claims generally within 3 years."],
+    "helplines": [
+      {"name": "Shram Suvidha / labour grievances", "number": "", "url": "https://shramsuvidha.gov.in"},
+      {"name": "EPFO grievances", "number": "1800118005", "url": "https://epfigms.gov.in"},
+      {"name": "SHe-Box (workplace sexual harassment)", "number": "", "url": "https://shebox.wcd.gov.in"}
+    ]
+  }
+}

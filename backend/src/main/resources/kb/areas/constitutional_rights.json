@@ -1,0 +1,88 @@
+{
+  "area": {
+    "id": "constitutional_rights",
+    "name": "Fundamental Rights, Discrimination & Free Legal Aid",
+    "description": "Equality, life and liberty, writ petitions, caste-based atrocities, discrimination and the right to free legal aid and Lok Adalats.",
+    "keywords": ["fundamental rights", "constitution", "article 21", "article 14", "discrimination", "caste", "dalit", "untouchability", "atrocity", "sc st", "writ", "high court", "supreme court", "habeas corpus", "free lawyer", "legal aid", "cannot afford lawyer", "lok adalat", "equality", "freedom of speech", "privacy", "illegal detention", "human rights", "police brutality", "custodial"],
+    "helpPlaces": ["legal_aid", "court"]
+  },
+  "provisions": [
+    {
+      "id": "const-14-21",
+      "act": "Constitution of India",
+      "section": "Articles 14, 15, 19 and 21",
+      "title": "Equality, non-discrimination, freedoms and the right to life",
+      "text": "The State shall not deny equality before law (Art. 14) or discriminate on grounds of religion, race, caste, sex or place of birth (Art. 15). Citizens have freedoms of speech, assembly, association, movement, residence and profession, subject to reasonable restrictions (Art. 19). No person shall be deprived of life or personal liberty except according to a fair, just and reasonable procedure (Art. 21).",
+      "annotation": "Article 21 has been read to include dignity, livelihood, shelter, health, speedy trial, legal aid, and privacy (K.S. Puttaswamy, 2017). Fundamental rights are mostly enforceable against the State and its instrumentalities.",
+      "consequence": "Basis for writ petitions and compensation for State violations.",
+      "keywords": ["article 21", "article 14", "equality", "discrimination", "right to life", "privacy", "freedom"],
+      "sourceUrl": "https://legislative.gov.in/constitution-of-india"
+    },
+    {
+      "id": "const-32-226",
+      "act": "Constitution of India",
+      "section": "Articles 32 and 226",
+      "title": "Writ petitions to the Supreme Court and High Courts",
+      "text": "You can approach the Supreme Court (Art. 32) or the High Court (Art. 226) for writs of habeas corpus (illegal detention), mandamus (directing a public authority to do its duty), certiorari and prohibition (quashing illegal orders) and quo warranto. High Courts can also issue writs for other legal rights.",
+      "annotation": "Usually approach the High Court first. A letter petition can be treated as a PIL in exceptional cases. Courts award compensation for custodial violence (Nilabati Behera, 1993).",
+      "consequence": "Court directions, release from illegal detention, compensation.",
+      "keywords": ["writ", "habeas corpus", "mandamus", "high court", "pil", "illegal detention"],
+      "sourceUrl": "https://legislative.gov.in/constitution-of-india"
+    },
+    {
+      "id": "lsaa-12",
+      "act": "Legal Services Authorities Act, 1987 (with Article 39A of the Constitution)",
+      "section": "Sections 12 and 13",
+      "title": "Who gets free legal aid",
+      "text": "Free legal services are available to: women and children; members of Scheduled Castes and Scheduled Tribes; victims of trafficking or begar; persons with disabilities; victims of mass disasters, ethnic violence, caste atrocity, flood, drought or earthquake; industrial workmen; persons in custody (including protective homes and psychiatric hospitals); and persons whose annual income is below the limit set by the State (S.12). Entitlement is shown by an affidavit (S.13).",
+      "annotation": "Free legal aid includes a lawyer, court fees, drafting, and certified copies. Apply at the legal aid clinic or front office at any District Court, Taluk court or High Court, on the NALSA portal, or call 15100.",
+      "consequence": "Free lawyer and legal services at State cost.",
+      "keywords": ["free legal aid", "free lawyer", "cannot afford lawyer", "nalsa", "dlsa", "legal services"],
+      "sourceUrl": "https://nalsa.gov.in"
+    },
+    {
+      "id": "lsaa-19-22b",
+      "act": "Legal Services Authorities Act, 1987",
+      "section": "Sections 19, 21 and 22B",
+      "title": "Lok Adalat and Permanent Lok Adalat",
+      "text": "Lok Adalats settle pending or pre-litigation disputes by compromise (S.19). The award is final, binding and enforceable like a civil court decree, no appeal lies, and court fees paid are refunded (S.21). Permanent Lok Adalats decide disputes about public utility services (transport, post, telecom, electricity, water, hospitals, insurance, banking) up to Rs 1 crore, even without a settlement (S.22B-22E).",
+      "annotation": "National Lok Adalats are held periodically in every district; ask the DLSA to list your case. Commonly used for cheque bounce, motor accident claims, bank recovery, electricity bills and family disputes.",
+      "consequence": "Final settlement, no court fee.",
+      "keywords": ["lok adalat", "settlement", "permanent lok adalat", "electricity bill", "public utility", "compromise"],
+      "sourceUrl": "https://nalsa.gov.in"
+    },
+    {
+      "id": "scst-3",
+      "act": "Scheduled Castes and Scheduled Tribes (Prevention of Atrocities) Act, 1989",
+      "section": "Sections 3, 15A, 18A",
+      "title": "Caste-based atrocities",
+      "text": "Acts such as intentionally insulting or intimidating an SC/ST member in public view by caste name, social or economic boycott, forcing them out of their land or home, denying access to public places, and many other listed acts are offences (S.3), mostly punishable with 6 months to 5 years. Victims and witnesses have rights to protection, information, being heard at bail, travel and maintenance expenses, and relief (S.15A). No preliminary enquiry is needed before an FIR and anticipatory bail is barred, except where no prima facie case is made out (S.18A; Prithvi Raj Chauhan, 2020).",
+      "annotation": "Investigation is by an officer not below the rank of DSP; Exclusive Special Courts try cases. Victims are entitled to monetary relief under the PoA Rules in stages (FIR, charge sheet, conviction).",
+      "consequence": "6 months to 5 years for most offences; monetary relief to victims.",
+      "keywords": ["caste", "atrocity", "sc st", "dalit", "caste abuse", "boycott", "untouchability", "jaatisuchak"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Contact legal aid", "details": "Visit the legal aid front office at the District Court, apply on nalsa.gov.in / the Legal Services mobile app, or call 15100. Eligible persons get a free lawyer."},
+      {"title": "Complain to the right authority", "details": "For caste atrocities file an FIR (no preliminary enquiry needed); for police excesses complain to the SP, State Human Rights Commission or Police Complaints Authority."},
+      {"title": "Commissions", "details": "National/State Commissions for SCs, STs, Women, Minorities and Human Rights accept complaints, often online."},
+      {"title": "Writ petition", "details": "For illegal detention (habeas corpus) or government inaction (mandamus), a legal aid lawyer can file a writ in the High Court."},
+      {"title": "Lok Adalat", "details": "For disputes that can be settled, ask the DLSA to list the matter in the next Lok Adalat."}
+    ],
+    "documents": [
+      {"name": "Affidavit of eligibility (income/category)", "why": "For free legal aid."},
+      {"name": "Caste certificate", "why": "For SC/ST Act cases and relief."},
+      {"name": "Complaint copies and replies", "why": "Shows remedies tried."},
+      {"name": "Evidence: videos, witnesses, medical records", "why": "Proves the violation."}
+    ],
+    "authorities": ["District Legal Services Authority", "Taluk Legal Services Committee", "High Court Legal Services Committee", "State Human Rights Commission / NHRC", "National Commission for Scheduled Castes / Tribes", "High Court"],
+    "timelines": ["SC/ST Act: charge sheet to be filed within 60 days.", "Lok Adalat awards are final with no appeal."],
+    "helplines": [
+      {"name": "NALSA legal aid", "number": "15100", "url": "https://nalsa.gov.in"},
+      {"name": "National Helpline Against Atrocities", "number": "14566", "url": "https://nhaa.gov.in"},
+      {"name": "NHRC complaints", "number": "14433", "url": "https://hrcnet.nic.in"}
+    ]
+  }
+}

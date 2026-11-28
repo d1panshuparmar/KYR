@@ -1,0 +1,101 @@
+{
+  "area": {
+    "id": "consumer",
+    "name": "Consumer Protection",
+    "description": "Defective goods, deficient services, refunds, e-commerce complaints, unfair trade practices, misleading ads, insurance and builder disputes.",
+    "keywords": ["consumer", "refund", "defective", "product", "warranty", "guarantee", "service", "deficiency", "online shopping", "e-commerce", "amazon", "flipkart", "delivery", "replacement", "overcharged", "mrp", "insurance claim rejected", "builder delay", "possession delay", "consumer court", "consumer forum", "shopkeeper", "fake product", "hospital negligence", "medical negligence", "airline", "courier", "edaakhil"],
+    "helpPlaces": ["consumer_commission", "legal_aid", "court"]
+  },
+  "provisions": [
+    {
+      "id": "cpa-2",
+      "act": "Consumer Protection Act, 2019",
+      "section": "Section 2(7), 2(10), 2(11), 2(47)",
+      "title": "Who is a consumer; defect, deficiency and unfair trade practice",
+      "text": "A consumer is anyone who buys goods or hires services for consideration, including online, but not for resale or commercial purpose (self-employment use is allowed). 'Defect' is any fault in quality, quantity, potency, purity or standard. 'Deficiency' is any fault or inadequacy in the quality, nature or manner of performance of a service. 'Unfair trade practice' includes false representations, misleading ads, refusing to take back defective goods or refund within the stated period, and not issuing a bill.",
+      "annotation": "Homebuyers, patients (paid medical services), bank and insurance customers, students against coaching institutes for services, and passengers are consumers. Free services and contracts of personal service are excluded.",
+      "consequence": "Opens the complaint remedy under Section 35.",
+      "keywords": ["consumer", "defect", "deficiency", "unfair trade practice", "misleading", "bill not given"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "cpa-35",
+      "act": "Consumer Protection Act, 2019",
+      "section": "Sections 34, 35, 47, 58",
+      "title": "Filing a consumer complaint and which Commission",
+      "text": "A complaint can be filed in the District Commission where the consumer resides or works, or where the opposite party is located or the cause arose (S.34, 35). Pecuniary jurisdiction is by the value of goods/services paid: District up to Rs 50 lakh; State above Rs 50 lakh up to Rs 2 crore; National above Rs 2 crore (Consumer Protection Jurisdiction Rules, 2021). Complaints can be filed online on e-Daakhil.",
+      "annotation": "No lawyer is needed; you can appear yourself. Court fee is nil for claims up to Rs 5 lakh and modest above that. Send a legal notice to the seller first: it is not mandatory but helps show deficiency.",
+      "consequence": "Orders binding on the seller/service provider.",
+      "keywords": ["consumer complaint", "district commission", "consumer court", "edaakhil", "jurisdiction", "file complaint"],
+      "sourceUrl": "https://edaakhil.nic.in"
+    },
+    {
+      "id": "cpa-39",
+      "act": "Consumer Protection Act, 2019",
+      "section": "Section 39",
+      "title": "Reliefs the Commission can grant",
+      "text": "The Commission can order removal of defects, replacement, refund of price with interest, compensation for loss or injury including mental agony, punitive damages, discontinuance of the unfair practice, corrective advertisement, and litigation costs.",
+      "annotation": "Claim specific amounts in the complaint: refund, interest (often 9% p.a. is awarded), compensation and costs.",
+      "consequence": "Refund, replacement, compensation, costs.",
+      "keywords": ["refund", "replacement", "compensation", "mental agony", "interest", "relief"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "cpa-69",
+      "act": "Consumer Protection Act, 2019",
+      "section": "Section 69",
+      "title": "Limitation: file within two years",
+      "text": "A complaint must be filed within two years from the date on which the cause of action arose. A delayed complaint can be admitted if sufficient cause for the delay is shown and recorded.",
+      "annotation": "For continuing wrongs (e.g. builder not giving possession), the cause of action continues. File a condonation of delay application if late.",
+      "consequence": "Late complaints may be dismissed.",
+      "keywords": ["limitation", "time limit", "two years", "delay"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "cpa-ecom-rules",
+      "act": "Consumer Protection (E-Commerce) Rules, 2020",
+      "section": "Rules 4, 5 and 6",
+      "title": "Duties of e-commerce platforms and sellers",
+      "text": "E-commerce entities must appoint a grievance officer who acknowledges complaints within 48 hours and resolves them within one month, display return/refund/warranty policies, country of origin and seller details, process refunds within a reasonable time, and must not manipulate prices or post fake reviews.",
+      "annotation": "Complain first to the platform's grievance officer and keep the ticket number; then approach the National Consumer Helpline (1915) and the District Commission.",
+      "consequence": "Platform can be made a party to the consumer complaint.",
+      "keywords": ["e-commerce", "online shopping", "grievance officer", "amazon", "flipkart", "refund not received", "fake review"],
+      "sourceUrl": "https://consumeraffairs.nic.in"
+    },
+    {
+      "id": "cpa-18-ccpa",
+      "act": "Consumer Protection Act, 2019",
+      "section": "Sections 10, 18, 21",
+      "title": "Central Consumer Protection Authority and misleading advertisements",
+      "text": "The CCPA protects consumers as a class: it can investigate unfair trade practices and false or misleading advertisements, order recalls and refunds, and impose penalties on manufacturers, endorsers and publishers (up to Rs 10 lakh, and up to Rs 50 lakh for repeat offences).",
+      "annotation": "Complaints about misleading ads can be sent to the CCPA through the National Consumer Helpline or GAMA portal.",
+      "consequence": "Penalties and corrective action against advertisers.",
+      "keywords": ["misleading advertisement", "ccpa", "false ad", "recall", "class action"],
+      "sourceUrl": "https://consumeraffairs.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Complain to the seller in writing", "details": "Email the seller/service provider with the bill, problem and what you want (refund/replacement), giving 15 days. For online orders, use the platform's grievance officer."},
+      {"title": "Call the National Consumer Helpline", "details": "Register a grievance on 1915, WhatsApp 8800001915, or consumerhelpline.gov.in; NCH mediates with companies for free."},
+      {"title": "Send a legal notice (optional)", "details": "A short notice stating the deficiency and relief sought strengthens your case."},
+      {"title": "File the consumer complaint", "details": "File online on e-Daakhil (edaakhil.nic.in) or at the District Commission with: complaint, affidavit, documents, and fee. State the relief and compensation amounts."},
+      {"title": "Attend hearings", "details": "You can argue yourself. Commissions aim to decide within 3 to 5 months; mediation is available."},
+      {"title": "Enforce the order", "details": "If the seller doesn't comply, file an execution application (S.71); non-compliance is punishable (S.72)."}
+    ],
+    "documents": [
+      {"name": "Bill / invoice / order confirmation", "why": "Proves purchase and consideration paid."},
+      {"name": "Warranty or guarantee card", "why": "Shows the seller's obligations."},
+      {"name": "Emails, chats, complaint ticket numbers", "why": "Proves you complained and they failed to fix it."},
+      {"name": "Photos/video of the defect, expert or service report", "why": "Proves defect or deficiency."},
+      {"name": "Advertisement / brochure / agreement", "why": "Shows what was promised."},
+      {"name": "ID and address proof", "why": "Required for filing and jurisdiction."}
+    ],
+    "authorities": ["National Consumer Helpline (1915)", "District Consumer Disputes Redressal Commission", "State Commission", "National Commission (NCDRC)", "Central Consumer Protection Authority"],
+    "timelines": ["File within 2 years of the cause of action (S.69).", "E-commerce grievance officers must acknowledge within 48 hours and resolve within one month."],
+    "helplines": [
+      {"name": "National Consumer Helpline", "number": "1915", "url": "https://consumerhelpline.gov.in"},
+      {"name": "e-Daakhil online filing", "number": "", "url": "https://edaakhil.nic.in"}
+    ]
+  }
+}

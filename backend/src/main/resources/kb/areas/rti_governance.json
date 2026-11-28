@@ -1,0 +1,77 @@
+{
+  "area": {
+    "id": "rti_governance",
+    "name": "RTI, Government Services & Public Grievances",
+    "description": "Getting information from government offices, delays in government services, pensions, ration, certificates and public grievances.",
+    "keywords": ["rti", "right to information", "information from government", "government office", "pension", "ration card", "certificate", "bribe", "corruption", "public grievance", "cpgrams", "government delay", "file pending", "municipality", "panchayat", "officer not responding", "scheme", "subsidy", "public information officer", "pio"],
+    "helpPlaces": ["government_office", "legal_aid"]
+  },
+  "provisions": [
+    {
+      "id": "rti-6-7",
+      "act": "Right to Information Act, 2005",
+      "section": "Sections 6 and 7",
+      "title": "How to request information and the 30-day deadline",
+      "text": "Any citizen can request information from a public authority by a written or electronic application to the Public Information Officer (PIO) with the prescribed fee (Rs 10 for central authorities; BPL applicants are exempt). No reason has to be given (S.6). The PIO must supply the information or reject it with reasons within 30 days; within 48 hours if it concerns the life or liberty of a person (S.7).",
+      "annotation": "Central government RTIs can be filed online at rtionline.gov.in; most States have their own portals. Ask for specific documents (file notings, certified copies, status of your application) rather than opinions.",
+      "consequence": "No reply in 30 days is a deemed refusal; appeal lies.",
+      "keywords": ["rti", "file rti", "information", "pio", "30 days", "rti fee", "application status"],
+      "sourceUrl": "https://rtionline.gov.in"
+    },
+    {
+      "id": "rti-8",
+      "act": "Right to Information Act, 2005",
+      "section": "Sections 8 and 9",
+      "title": "Exemptions from disclosure",
+      "text": "Information may be withheld if it affects sovereignty and security, would impede an investigation, is commercial confidence or trade secret, or is personal information with no public interest, among others. Information that cannot be denied to Parliament or a State Legislature cannot be denied to a citizen. Partial disclosure must be given after severing exempt parts (S.10).",
+      "annotation": "Your own records (your service file, your application, your answer sheet) are generally not 'third-party personal information' (CBSE v. Aditya Bandopadhyay, 2011).",
+      "consequence": "Grounds the PIO must cite to refuse.",
+      "keywords": ["rti rejected", "exemption", "personal information", "denied", "section 8"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "rti-19-20",
+      "act": "Right to Information Act, 2005",
+      "section": "Sections 19 and 20",
+      "title": "First appeal, second appeal and penalties",
+      "text": "If you get no reply or an unsatisfactory reply, file a first appeal to the senior officer (First Appellate Authority) within 30 days; it should be decided in 30 to 45 days. A second appeal lies to the Central or State Information Commission within 90 days of the first appeal decision (S.19). The Commission can impose a penalty of Rs 250 per day of delay, up to Rs 25,000, on the PIO (S.20).",
+      "annotation": "A complaint (S.18) can also be filed directly with the Commission when no PIO is appointed or the application is refused to be accepted.",
+      "consequence": "Penalty on PIO; disclosure ordered.",
+      "keywords": ["first appeal", "second appeal", "information commission", "cic", "rti penalty", "no reply"],
+      "sourceUrl": "https://cic.gov.in"
+    },
+    {
+      "id": "pca-7",
+      "act": "Prevention of Corruption Act, 1988",
+      "section": "Sections 7 and 8",
+      "title": "Bribery by public servants",
+      "text": "A public servant who obtains or attempts to obtain an undue advantage to perform a public duty improperly is punishable with 3 to 7 years and fine (S.7). Giving a bribe is also an offence (S.8), but a person compelled to give a bribe who reports it to the authorities within 7 days is not liable.",
+      "annotation": "Report demands to the State Anti-Corruption Bureau/Vigilance, or the CBI for central government employees, before paying so a trap can be laid.",
+      "consequence": "3 to 7 years and fine.",
+      "keywords": ["bribe", "corruption", "rishwat", "officer demanding money", "anti corruption"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Complain to the office first", "details": "Submit a written application/representation to the office and get a receipt or diary number."},
+      {"title": "File a public grievance", "details": "Use CPGRAMS (pgportal.gov.in) for central ministries or your State's grievance portal / CM helpline; note the registration number."},
+      {"title": "Use RTI to find the status", "details": "File an RTI asking for the status of your file, the name of the officer handling it, the file notings and the reason for delay."},
+      {"title": "Appeal if needed", "details": "First appeal within 30 days to the First Appellate Authority; second appeal within 90 days to the Information Commission."},
+      {"title": "Report corruption", "details": "If a bribe is demanded, contact the Anti-Corruption Bureau / Vigilance helpline."},
+      {"title": "Writ petition as last resort", "details": "For persistent illegal inaction, a writ of mandamus can be filed in the High Court (Article 226). Free legal aid is available."}
+    ],
+    "documents": [
+      {"name": "Copy of your original application with receipt/diary number", "why": "Proves when you applied."},
+      {"name": "RTI application and postal/online receipt", "why": "Starts the 30-day clock."},
+      {"name": "PIO reply and first appeal order", "why": "Needed for second appeal."},
+      {"name": "BPL card (if applicable)", "why": "Fee exemption."}
+    ],
+    "authorities": ["Public Information Officer", "First Appellate Authority", "Central / State Information Commission", "CPGRAMS / State grievance portal", "Anti-Corruption Bureau / Vigilance", "High Court"],
+    "timelines": ["RTI reply within 30 days (48 hours for life/liberty).", "First appeal within 30 days; second appeal within 90 days."],
+    "helplines": [
+      {"name": "RTI Online (central government)", "number": "", "url": "https://rtionline.gov.in"},
+      {"name": "CPGRAMS public grievances", "number": "", "url": "https://pgportal.gov.in"}
+    ]
+  }
+}

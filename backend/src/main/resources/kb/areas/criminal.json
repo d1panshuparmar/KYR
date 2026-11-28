@@ -1,0 +1,178 @@
+{
+  "area": {
+    "id": "criminal",
+    "name": "Criminal Law, Police & FIR",
+    "description": "Crimes, filing an FIR, police refusal, arrest, bail and rights of accused and victims under BNS, BNSS and BSA (in force from 1 July 2024).",
+    "keywords": ["fir", "police", "complaint", "crime", "theft", "stolen", "robbery", "assault", "beaten", "attack", "hurt", "murder", "threat", "threatened", "arrest", "arrested", "bail", "custody", "cheating", "fraud", "extortion", "trespass", "chori", "maar peet", "thana", "jail", "anticipatory bail", "zero fir", "criminal intimidation", "defamation", "accused", "lockup", "detained", "warrant"],
+    "helpPlaces": ["police", "court", "legal_aid", "lawyer"]
+  },
+  "provisions": [
+    {
+      "id": "bnss-173",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Section 173",
+      "title": "Information in cognizable cases (FIR, Zero FIR, e-FIR)",
+      "text": "Information about a cognizable offence can be given orally or electronically to any police station, irrespective of where the offence was committed (Zero FIR). The officer must reduce it to writing, read it over, have it signed (e-information must be signed within 3 days) and give a free copy of the FIR to the informant. For offences punishable with 3 to 7 years, the officer may hold a preliminary enquiry within 14 days with the DSP's permission.",
+      "annotation": "Replaces Section 154 CrPC. Lalita Kumari v. Govt. of U.P. (2014): registration of an FIR is mandatory when the information discloses a cognizable offence. Under Section 173(4), if the officer refuses, send the substance of the information in writing/by post to the Superintendent of Police. Statements of women victims of certain sexual offences are recorded by a woman officer.",
+      "consequence": "Police officer who fails to record information on sexual offences against women can be prosecuted (BNS Section 199).",
+      "keywords": ["fir", "first information report", "zero fir", "e-fir", "police refused", "register complaint", "cognizable"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bnss-175",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Section 175(3)",
+      "title": "Magistrate can order police to investigate",
+      "text": "Any Magistrate empowered to take cognizance may order an investigation into a cognizable offence. The application must be supported by an affidavit, and the Magistrate considers the applicant's earlier application to the Superintendent of Police and may hear the police officer.",
+      "annotation": "Replaces Section 156(3) CrPC. Use this when the police station and SP have both not registered your FIR. Priyanka Srivastava v. State of U.P. (2015) requires an affidavit and prior approach to police under Sections 154(1) and 154(3) CrPC (now 173(1) and 173(4) BNSS).",
+      "consequence": "Court-directed registration and investigation of the FIR.",
+      "keywords": ["magistrate", "police not registering", "156(3)", "court order fir", "investigation"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bnss-35",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Section 35",
+      "title": "When police may arrest without warrant; notice of appearance",
+      "text": "Police may arrest without a warrant only in the situations listed (e.g. cognizable offence in their presence, credible information with reasons recorded). For offences punishable up to 7 years, where arrest is not required, police must issue a notice of appearance (Section 35(3)) instead of arresting. A person who complies with the notice should not be arrested unless reasons are recorded. Arrest of a person who is infirm or above 60 for an offence punishable with less than 3 years needs prior permission of an officer not below the rank of DSP.",
+      "annotation": "Replaces Sections 41 and 41A CrPC. Arnesh Kumar v. State of Bihar (2014): arrests for offences up to 7 years must satisfy the checklist; Satender Kumar Antil v. CBI (2022) reinforces this for bail.",
+      "consequence": "Arrests in violation can be challenged; officers face departmental action and contempt.",
+      "keywords": ["arrest", "without warrant", "notice", "41a", "arrested illegally", "police arrest"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bnss-47-48",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Sections 47, 48 and 38",
+      "title": "Rights of an arrested person",
+      "text": "An arrested person must be told the full particulars of the offence or grounds of arrest and, for bailable offences, of the right to bail (S.47). Police must inform a relative or friend nominated by the person about the arrest and place of detention, and record this (S.48). The arrested person may meet an advocate of their choice during interrogation, though not throughout (S.38).",
+      "annotation": "Read with Article 22 of the Constitution and D.K. Basu v. State of West Bengal (1997) guidelines (arrest memo, medical examination, informing relatives). Women can generally not be arrested after sunset and before sunrise except in exceptional circumstances with a Magistrate's prior permission (S.43(5)).",
+      "consequence": "Violation makes the arrest/detention vulnerable to challenge, including by habeas corpus.",
+      "keywords": ["rights arrested", "grounds of arrest", "inform family", "lawyer during interrogation", "dk basu", "woman arrest night"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bnss-58",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Section 58 read with Section 187",
+      "title": "Production before Magistrate within 24 hours",
+      "text": "A person arrested without warrant must not be detained beyond 24 hours (excluding travel time) without being produced before a Magistrate. Further police custody requires a Magistrate's order under Section 187.",
+      "annotation": "Also a constitutional right under Article 22(2). Ask the Magistrate about any mistreatment at the first production; medical examination can be requested.",
+      "consequence": "Detention beyond 24 hours without a Magistrate's order is illegal.",
+      "keywords": ["24 hours", "detention", "magistrate", "police custody", "remand", "lockup"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bnss-478-482",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Sections 478, 480, 482, 483",
+      "title": "Bail: bailable, non-bailable and anticipatory bail",
+      "text": "In bailable offences bail is a right (S.478). In non-bailable offences bail is at the court's discretion (S.480). A person who apprehends arrest for a non-bailable offence can apply to the Sessions Court or High Court for anticipatory bail (S.482). The High Court and Sessions Court have special powers regarding bail (S.483). An undertrial who has spent half of the maximum sentence (one-third for first-time offenders) in detention is to be released on bond (S.479), except in offences punishable with death or life imprisonment.",
+      "annotation": "Replaces Sections 436, 437, 438, 439 CrPC. 'Bail is the rule, jail the exception' (State of Rajasthan v. Balchand, 1977). Free legal aid lawyers are available for bail applications through the Legal Services Authority.",
+      "consequence": "Release from custody on bond/surety subject to conditions.",
+      "keywords": ["bail", "anticipatory bail", "non-bailable", "bailable", "jail release", "undertrial", "surety"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-115",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Sections 115 and 117",
+      "title": "Voluntarily causing hurt and grievous hurt",
+      "text": "Voluntarily causing hurt is punishable with imprisonment up to 1 year and/or fine up to Rs 10,000 (S.115(2)). Voluntarily causing grievous hurt (fracture, permanent damage, disfigurement, hurt endangering life etc.) is punishable with up to 7 years and fine (S.117(2)).",
+      "annotation": "Replaces IPC 323 and 325. Get a medico-legal certificate (MLC) from a government hospital quickly; photographs of injuries and witness names strengthen the case.",
+      "consequence": "Hurt: up to 1 year / fine. Grievous hurt: up to 7 years and fine.",
+      "keywords": ["beaten", "assault", "hurt", "injury", "fight", "maar peet", "attacked", "323", "fracture"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-303",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Section 303",
+      "title": "Theft",
+      "text": "Dishonestly taking movable property out of someone's possession without consent is theft. Punishment is imprisonment up to 3 years and/or fine; for a repeat offence, 1 to 5 years. For a first theft of property worth less than Rs 5,000 where the property is returned or value restored, the punishment can be community service.",
+      "annotation": "Replaces IPC 378/379. Mobile phone theft: also block the IMEI on the CEIR portal (ceir.gov.in) after filing the FIR/e-FIR.",
+      "consequence": "Up to 3 years and/or fine; community service in minor first cases.",
+      "keywords": ["theft", "stolen", "chori", "phone stolen", "bike stolen", "pickpocket", "379"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-318",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Sections 316 and 318",
+      "title": "Criminal breach of trust and cheating",
+      "text": "Dishonestly misappropriating property entrusted to you is criminal breach of trust (S.316; up to 5 years). Deceiving someone to deliver property or do something they would not otherwise do is cheating (S.318); cheating that dishonestly induces delivery of property is punishable up to 7 years and fine (S.318(4)).",
+      "annotation": "Replaces IPC 405/406 and 415/420. Courts distinguish a mere breach of contract (civil) from cheating, which needs dishonest intention at the start of the transaction. Keep written records: receipts, chats, bank transfers.",
+      "consequence": "Up to 5 years (breach of trust) / up to 7 years and fine (cheating with delivery of property).",
+      "keywords": ["cheating", "fraud", "420", "money taken", "deceived", "breach of trust", "duped", "scam"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-351",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Section 351",
+      "title": "Criminal intimidation",
+      "text": "Threatening someone with injury to their person, reputation or property, or to anyone they care about, to cause alarm or make them do or not do something, is criminal intimidation. Punishment is up to 2 years and/or fine; if the threat is to cause death or grievous hurt, destroy property by fire, or impute unchastity to a woman, up to 7 years. Anonymous threats attract an additional 2 years.",
+      "annotation": "Replaces IPC 503/506. Save threatening messages and call recordings with dates; screenshots should show the number/ID.",
+      "consequence": "Up to 2 years; up to 7 years for threats to kill etc.",
+      "keywords": ["threat", "threatened", "intimidation", "506", "kill threat", "dhamki"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bns-356",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Section 356",
+      "title": "Defamation",
+      "text": "Making or publishing an imputation about a person intending or knowing it will harm their reputation is defamation, subject to listed exceptions (truth for public good, fair comment, good-faith opinions, etc.). Punishment is simple imprisonment up to 2 years, fine, or community service.",
+      "annotation": "Replaces IPC 499/500. Criminal defamation is a complaint case: file a private complaint before the Magistrate. A civil suit for damages is a separate remedy.",
+      "consequence": "Up to 2 years simple imprisonment / fine / community service.",
+      "keywords": ["defamation", "reputation", "false allegation", "insult", "maligned", "499", "500"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "bnss-396",
+      "act": "Bharatiya Nagarik Suraksha Sanhita, 2023",
+      "section": "Section 396",
+      "title": "Victim compensation scheme",
+      "text": "Every State has a victim compensation scheme. The District or State Legal Services Authority decides compensation for victims or dependants who have suffered loss or injury from a crime and need rehabilitation, including where the offender is not traced. Immediate first aid and medical treatment must be provided free.",
+      "annotation": "Replaces Section 357A CrPC. Apply to the DLSA; no conviction is required for interim relief in many cases.",
+      "consequence": "Monetary compensation and free medical treatment for crime victims.",
+      "keywords": ["victim compensation", "crime victim", "compensation", "acid attack", "rehabilitation"],
+      "sourceUrl": "https://nalsa.gov.in"
+    },
+    {
+      "id": "bsa-63",
+      "act": "Bharatiya Sakshya Adhiniyam, 2023",
+      "section": "Section 63",
+      "title": "Electronic records as evidence",
+      "text": "Electronic records (messages, emails, recordings, CCTV) are admissible as documents if the conditions are met and a certificate in the prescribed form (Part A by the person producing it, Part B by an expert where needed) accompanies the record.",
+      "annotation": "Replaces Section 65B Evidence Act. Arjun Panditrao Khotkar (2020): the certificate is mandatory for secondary electronic evidence. Preserve the original device and do not edit files.",
+      "consequence": "Determines whether your WhatsApp chats, recordings etc. can be used in court.",
+      "keywords": ["evidence", "whatsapp", "recording", "screenshot", "cctv", "65b", "electronic evidence"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Get safe and get medical help", "details": "If anyone is in danger call 112. For injuries, go to a government hospital and ask for a medico-legal certificate (MLC)."},
+      {"title": "File the FIR", "details": "Go to the nearest police station (any station - Zero FIR) or file an e-FIR on your State police portal. Give facts in order: date, time, place, what happened, who did it, witnesses. Read it before signing and take your free copy."},
+      {"title": "If police refuse", "details": "Send a written complaint to the Superintendent of Police / DCP by registered post or email (BNSS 173(4)); keep proof. If still not registered, file an application before the Judicial Magistrate under BNSS 175(3) with an affidavit."},
+      {"title": "Follow the investigation", "details": "Note the FIR number and investigating officer. You are entitled to be informed about the progress of investigation (within 90 days) and can submit additional evidence."},
+      {"title": "If you are accused or arrested", "details": "Stay calm, ask for the grounds of arrest, insist that a family member is informed, ask for a lawyer and medical examination. Apply for bail (or anticipatory bail if arrest is apprehended). Free legal aid lawyers are available at every court."},
+      {"title": "Seek free legal help", "details": "Contact the District Legal Services Authority (DLSA) at the district court or call 15100 for a free lawyer and for victim compensation."}
+    ],
+    "documents": [
+      {"name": "Written complaint / FIR copy", "why": "Starting point of every criminal case."},
+      {"name": "Medico-legal certificate (MLC)", "why": "Proves injuries in assault cases."},
+      {"name": "Photos, videos, CCTV, chats", "why": "Electronic evidence with a BSA Section 63 certificate."},
+      {"name": "Names and contact of witnesses", "why": "Police record witness statements."},
+      {"name": "ID proof and address proof", "why": "Needed when filing complaints and bail bonds."},
+      {"name": "Bills / ownership proof of stolen property", "why": "Proves ownership and value in theft cases."}
+    ],
+    "authorities": ["Police station (any, for Zero FIR)", "Superintendent of Police / DCP", "Judicial Magistrate", "Sessions Court / High Court (anticipatory bail)", "District Legal Services Authority"],
+    "timelines": ["Arrested person must be produced before a Magistrate within 24 hours.", "Informant must be told about investigation progress within 90 days.", "e-FIR must be signed at the police station within 3 days."],
+    "helplines": [
+      {"name": "Emergency (police, fire, ambulance)", "number": "112", "url": "https://112.gov.in"},
+      {"name": "NALSA legal aid", "number": "15100", "url": "https://nalsa.gov.in"}
+    ]
+  }
+}

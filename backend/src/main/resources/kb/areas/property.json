@@ -1,0 +1,90 @@
+{
+  "area": {
+    "id": "property",
+    "name": "Property, Tenancy & Land",
+    "description": "Landlord-tenant disputes, eviction, security deposit, illegal possession, encroachment, property registration and land records.",
+    "keywords": ["landlord", "tenant", "rent", "kiraya", "kirayedar", "eviction", "evict", "vacate", "security deposit", "deposit not returned", "lease", "rent agreement", "encroachment", "illegal possession", "property dispute", "land", "plot", "mutation", "registry", "sale deed", "boundary", "neighbour", "occupied my house", "makan malik", "zameen", "khasra", "jamabandi"],
+    "helpPlaces": ["court", "government_office", "legal_aid", "notary"]
+  },
+  "provisions": [
+    {
+      "id": "tpa-106",
+      "act": "Transfer of Property Act, 1882",
+      "section": "Section 106",
+      "title": "Notice to end a lease",
+      "text": "Where there is no contract or local law to the contrary, a lease of immovable property for agriculture or manufacturing is terminable by six months' notice, and a lease for any other purpose (e.g. a monthly residential tenancy) by fifteen days' notice. The notice must be in writing and signed, and delivered by post or personally.",
+      "annotation": "State rent control laws and the written rent agreement override this where applicable. Even after notice, a landlord must use the legal process to evict: self-help eviction (cutting electricity/water, changing locks, throwing out belongings) is unlawful.",
+      "consequence": "Valid termination of tenancy; tenant who stays becomes liable for damages/mesne profits.",
+      "keywords": ["notice", "lease termination", "vacate", "monthly tenancy", "eviction notice", "rent agreement"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "sra-6",
+      "act": "Specific Relief Act, 1963",
+      "section": "Section 6",
+      "title": "Suit to recover possession after dispossession without due process",
+      "text": "A person dispossessed of immovable property without their consent and otherwise than in due course of law can sue to recover possession within six months of dispossession, regardless of title. The suit cannot be filed against the Government.",
+      "annotation": "Quick remedy for tenants or occupants thrown out illegally. Seek a temporary injunction under Order XXXIX CPC at the same time. Title can be litigated separately.",
+      "consequence": "Restoration of possession.",
+      "keywords": ["illegal eviction", "dispossessed", "thrown out", "locked out", "possession", "injunction"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "mta-2021",
+      "act": "Model Tenancy Act, 2021 (as adopted by States)",
+      "section": "Sections 4 and 11, and provisions on essential supplies and entry",
+      "title": "Written agreements, security deposit and essential services",
+      "text": "Tenancies must be in writing and reported to the Rent Authority (S.4). Security deposit is capped at two months' rent for residential premises and must be refunded at the time of taking back possession after lawful deductions (S.11). The landlord cannot cut off essential supplies such as water and electricity and must give 24 hours' written notice before entering the premises.",
+      "annotation": "This is a model law; it applies only where your State has enacted a law based on it (e.g. Tamil Nadu, Uttar Pradesh, Assam). Otherwise your State Rent Control Act and the agreement apply. An unreturned deposit can be recovered through the Rent Authority (where it exists) or a civil suit; tenancy disputes are generally not consumer complaints.",
+      "consequence": "Rent Authority/Rent Court orders; penalties for cutting supplies.",
+      "keywords": ["security deposit", "deposit not returned", "rent authority", "electricity cut", "water cut", "landlord entering"],
+      "sourceUrl": "https://mohua.gov.in"
+    },
+    {
+      "id": "bns-329",
+      "act": "Bharatiya Nyaya Sanhita, 2023",
+      "section": "Section 329",
+      "title": "Criminal trespass and house trespass",
+      "text": "Entering or remaining on property in another's possession with intent to commit an offence, intimidate, insult or annoy is criminal trespass (up to 3 months and/or fine up to Rs 5,000); house trespass (into a dwelling) is punishable up to 1 year and/or fine up to Rs 5,000.",
+      "annotation": "Useful when someone forcibly occupies or enters your property. Possession matters: a person in settled possession is protected even against the owner until evicted lawfully.",
+      "consequence": "Up to 3 months (trespass) / 1 year (house trespass) and fine.",
+      "keywords": ["trespass", "forcibly entered", "occupied", "encroachment", "land grab"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    },
+    {
+      "id": "ra-17",
+      "act": "Registration Act, 1908",
+      "section": "Sections 17 and 49",
+      "title": "Compulsory registration of property documents",
+      "text": "Sale deeds, gift deeds of immovable property, leases for more than one year and other documents creating rights in immovable property worth Rs 100 or more must be registered (S.17). An unregistered document that requires registration does not affect the property and cannot be received as evidence of the transaction, except for limited purposes (S.49).",
+      "annotation": "Suraj Lamp & Industries v. State of Haryana (2011): sale through GPA/agreement to sell/will is not a valid transfer of title. Always verify the title chain, encumbrance certificate and land records before buying.",
+      "consequence": "Unregistered transfers do not pass title.",
+      "keywords": ["registration", "sale deed", "registry", "gpa", "agreement to sell", "property purchase", "title"],
+      "sourceUrl": "https://www.indiacode.nic.in"
+    }
+  ],
+  "procedure": {
+    "steps": [
+      {"title": "Read your agreement and local law", "details": "Check the rent agreement, its notice clause and whether your State has a Rent Control Act or a Model Tenancy Act-based law."},
+      {"title": "Communicate in writing", "details": "Send a written notice (e.g. for deposit refund, repairs, or to vacate) and keep proof of delivery. Pay rent through bank transfer for a record."},
+      {"title": "If illegally locked out", "details": "Call the police (112) and file a complaint for trespass/intimidation. File a suit under Specific Relief Act S.6 within six months with an injunction application."},
+      {"title": "Approach the Rent Authority / civil court", "details": "For eviction, rent fixation or deposit disputes, file before the Rent Controller/Rent Authority or the civil court as applicable."},
+      {"title": "Land records disputes", "details": "For mutation or record errors, apply to the Tehsildar / revenue officer; check records online on your State's land records portal (e.g. Bhulekh)."},
+      {"title": "Settle through Lok Adalat or mediation", "details": "Property disputes often settle faster through mediation or Lok Adalat, where no court fee is charged."}
+    ],
+    "documents": [
+      {"name": "Rent agreement / lease deed", "why": "Defines rent, deposit and notice terms."},
+      {"name": "Rent receipts / bank transfer records", "why": "Proves tenancy and payment."},
+      {"name": "Notice and postal receipts", "why": "Proves proper notice."},
+      {"name": "Sale deed, title chain, encumbrance certificate", "why": "Proves ownership."},
+      {"name": "Land records (khasra, khatauni, jamabandi, 7/12)", "why": "Proves revenue entries and possession."},
+      {"name": "Photos and witnesses of possession/encroachment", "why": "Proves possession and the wrongful act."}
+    ],
+    "authorities": ["Rent Controller / Rent Authority", "Civil Court (Civil Judge)", "Tehsildar / Revenue Court", "Sub-Registrar office", "Police station (trespass)", "Lok Adalat"],
+    "timelines": ["Suit under Specific Relief Act S.6 within 6 months of dispossession.", "15 days' notice for monthly residential tenancy (TPA S.106) unless agreement/local law says otherwise."],
+    "helplines": [
+      {"name": "NALSA legal aid", "number": "15100", "url": "https://nalsa.gov.in"},
+      {"name": "Emergency", "number": "112", "url": "https://112.gov.in"}
+    ]
+  }
+}

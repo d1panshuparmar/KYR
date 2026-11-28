@@ -1,0 +1,11 @@
+rules_version = '2';
+
+// Documents are uploaded and downloaded only through the backend, which checks the caller's
+// Firebase ID token, validates file type by magic bytes and enforces size and count limits.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
