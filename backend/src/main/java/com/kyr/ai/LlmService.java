@@ -19,7 +19,10 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 import java.util.Optional;
 
-/** Calls Claude with the retrieved legal context and returns a schema-validated {@link LegalAnswer}. */
+/**
+ * Calls the configured LLM with the retrieved legal context and returns a schema-validated {@link LegalAnswer}.
+ * Providers: Claude (Anthropic SDK) or any OpenAI-compatible API such as a free local Ollama server.
+ */
 @Service
 public class LlmService {
 
@@ -29,19 +32,33 @@ public class LlmService {
 
     private final KyrProperties.Ai cfg;
     private final AnthropicClient client;
+    private final OpenAiCompatibleClient openai;
 
     public LlmService(KyrProperties props) {
         this.cfg = props.ai();
-        this.client = cfg.enabled() ? AnthropicOkHttpClient.builder().apiKey(cfg.apiKey()).build() : null;
-        if (client == null) log.warn("ANTHROPIC_API_KEY not set: assistant runs in offline (knowledge-base only) mode.");
+        String provider = cfg.effectiveProvider();
+        if (provider.equals("claude") && !cfg.claudeKeySet()) {
+            log.warn("KYR_AI_PROVIDER=claude but ANTHROPIC_API_KEY is not set.");
+        }
+        this.client = provider.equals("claude") && cfg.claudeKeySet()
+                ? AnthropicOkHttpClient.builder().apiKey(cfg.apiKey()).build() : null;
+        this.openai = provider.equals("openai") && cfg.openai() != null ? new OpenAiCompatibleClient(cfg.openai()) : null;
+
+        if (client != null) log.info("LLM provider: Claude ({})", cfg.model());
+        else if (openai != null) log.info("LLM provider: OpenAI-compatible ({})", openai.describe());
+        else log.warn("No LLM configured: assistant runs in offline (knowledge-base only) mode.");
     }
 
-    public boolean enabled() { return client != null; }
+    public boolean enabled() { return client != null || openai != null; }
+
+    /** Short name of the active provider, for the status endpoint. */
+    public String providerName() { return client != null ? "claude" : openai != null ? "openai" : "none"; }
 
     /**
      * @return the answer, or empty if the model declined / failed (caller falls back to the offline answer).
      */
     public Optional<LegalAnswer> answer(List<Turn> history, String groundedUserMessage) {
+        if (openai != null) return openai.answer(history, groundedUserMessage);
         if (client == null) return Optional.empty();
 
         MessageCreateParams.Builder base = MessageCreateParams.builder()

@@ -54,9 +54,40 @@ class PlacesServiceTest {
         broken.stop(0);
     }
 
-    private PlacesService service(String urls) {
+    private PlacesService service(String urls) { return service(urls, null); }
+
+    private PlacesService service(String urls, String nominatim) {
         return new PlacesService(new KyrProperties("http://localhost", null, null, null,
-                new KyrProperties.Places(urls, 25000)));
+                new KyrProperties.Places(urls, 25000, nominatim)));
+    }
+
+    @Test
+    void fallsBackToNominatimWhenOverpassIsDown() throws IOException {
+        HttpServer nom = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
+        AtomicReference<String> nomQuery = new AtomicReference<>();
+        nom.createContext("/search", ex -> {
+            nomQuery.set(ex.getRequestURI().getQuery());
+            byte[] out = """
+                    [{"osm_type":"node","osm_id":9,"lat":"28.6150","lon":"77.2100","name":"Connaught Place Police Station",
+                      "extratags":{"phone":"112"},"address":{"road":"Outer Circle","city":"New Delhi"}},
+                     {"osm_type":"node","osm_id":10,"lat":"29.5","lon":"78.5","name":"Far away station"}]""".getBytes(StandardCharsets.UTF_8);
+            ex.sendResponseHeaders(200, out.length);
+            ex.getResponseBody().write(out);
+            ex.close();
+        });
+        nom.start();
+        try {
+            var places = service(url(broken), "http://127.0.0.1:" + nom.getAddress().getPort() + "/search")
+                    .nearby(28.6139, 77.2090, 5000, Set.of("police"));
+            assertThat(nomQuery.get()).contains("amenity=police", "bounded=1", "viewbox=");
+            assertThat(places).hasSize(1); // the far-away result is outside the radius
+            assertThat(places.get(0).name()).isEqualTo("Connaught Place Police Station");
+            assertThat(places.get(0).category()).isEqualTo("police");
+            assertThat(places.get(0).phone()).isEqualTo("112");
+            assertThat(places.get(0).address()).isEqualTo("Outer Circle, New Delhi");
+        } finally {
+            nom.stop(0);
+        }
     }
 
     private String url(HttpServer s) { return "http://127.0.0.1:" + s.getAddress().getPort() + "/api/interpreter"; }

@@ -26,13 +26,26 @@ kyr:
   cors-origins: ${KYR_CORS_ORIGINS:http://localhost:5173}
 
   ai:
-    # Read from ANTHROPIC_API_KEY. If empty, the assistant runs in offline mode
-    # (answers are assembled from the knowledge base without an LLM).
+    # auto   = Claude when ANTHROPIC_API_KEY is set, otherwise the free OpenAI-compatible server below
+    # claude = Claude only; openai = OpenAI-compatible server only; none = offline knowledge-base answers
+    provider: ${KYR_AI_PROVIDER:auto}
+    # Claude (paid). Read from ANTHROPIC_API_KEY.
     api-key: ${ANTHROPIC_API_KEY:}
     model: ${KYR_MODEL:claude-opus-5-5}
     max-tokens: 16000
     top-k: 8
     history-turns: 6
+    # Free LLM through any OpenAI-compatible API. Default: local Ollama (https://ollama.com).
+    #   Groq:       base-url https://api.groq.com/openai/v1, model llama-3.3-70b-versatile, key from console.groq.com
+    #   Gemini:     base-url https://generativelanguage.googleapis.com/v1beta/openai, model gemini-2.5-flash, key from aistudio.google.com
+    #   OpenRouter: base-url https://openrouter.ai/api/v1, a model id ending in ":free", key from openrouter.ai
+    # If the server is unreachable or the call fails, the offline knowledge-base answer is used.
+    openai:
+      base-url: ${KYR_LLM_BASE_URL:http://localhost:11434/v1}
+      api-key: ${KYR_LLM_API_KEY:}
+      model: ${KYR_LLM_MODEL:qwen2.5:7b}
+      max-tokens: ${KYR_LLM_MAX_TOKENS:4096}
+      timeout-seconds: ${KYR_LLM_TIMEOUT:240}
 
   firebase:
     # Path to a service-account JSON. If empty, GOOGLE_APPLICATION_CREDENTIALS is tried.
@@ -55,3 +68,6 @@ kyr:
     # for production consider hosting your own Overpass instance).
     overpass-url: https://overpass-api.de/api/interpreter,https://overpass.kumi.systems/api/interpreter,https://overpass.private.coffee/api/interpreter
     max-radius-meters: 25000
+    # Fallback when all Overpass mirrors fail: OpenStreetMap's Nominatim search (max 1 request/second,
+    # which the service enforces). Leave empty to disable.
+    nominatim-url: ${KYR_NOMINATIM_URL:https://nominatim.openstreetmap.org/search}

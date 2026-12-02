@@ -81,7 +81,17 @@ public class PlacesService {
 
         List<Place> places = new ArrayList<>();
         try {
-            JsonNode root = mapper.readTree(queryOverpass(q.toString()));
+            String overpass;
+            try {
+                overpass = queryOverpass(q.toString());
+            } catch (PlacesUnavailableException e) {
+                // Overpass is down or overloaded: serve an older cached answer, else ask Nominatim.
+                if (hit != null) return withDistance(hit.places(), lat, lng);
+                List<Place> fallback = nominatim(gLat, gLng, r, categories);
+                cache.put(key, new CacheEntry(System.currentTimeMillis(), fallback));
+                return withDistance(fallback, lat, lng);
+            }
+            JsonNode root = mapper.readTree(overpass);
             for (JsonNode el : root.path("elements")) {
                 JsonNode tags = el.path("tags");
                 String name = tags.path("name").asText(tags.path("name:en").asText(""));
@@ -111,27 +121,124 @@ public class PlacesService {
         return withDistance(result, lat, lng);
     }
 
-    /** Public Overpass servers are often overloaded, so try each configured mirror in turn. */
+    private static final String USER_AGENT = "KYR-Legal-Assistant/1.0 (legal-aid finder)";
+    private static final long MIRROR_COOLDOWN_MS = 120_000;
+
+    /** mirror url -> time until which it is skipped after a failure */
+    private final Map<String, Long> mirrorDownUntil = new ConcurrentHashMap<>();
+
+    /**
+     * Public Overpass servers are often overloaded, so try each configured mirror in turn. A mirror that
+     * just failed is skipped for a couple of minutes so later searches fall back quickly.
+     */
     private String queryOverpass(String query) throws InterruptedException {
         String body = "data=" + URLEncoder.encode(query, StandardCharsets.UTF_8);
-        for (String url : cfg.overpassUrl().split(",")) {
+        long now = System.currentTimeMillis();
+        for (String raw : cfg.overpassUrl().split(",")) {
+            String url = raw.trim();
+            if (url.isEmpty() || mirrorDownUntil.getOrDefault(url, 0L) > now) continue;
             try {
-                HttpRequest req = HttpRequest.newBuilder(URI.create(url.trim()))
-                        .timeout(Duration.ofSeconds(15))
+                HttpRequest req = HttpRequest.newBuilder(URI.create(url))
+                        .timeout(Duration.ofSeconds(8))
                         .header("Content-Type", "application/x-www-form-urlencoded")
-                        .header("User-Agent", "KYR-Legal-Assistant/1.0")
+                        .header("User-Agent", USER_AGENT)
                         .POST(HttpRequest.BodyPublishers.ofString(body))
                         .build();
                 HttpResponse<String> res = http.send(req, HttpResponse.BodyHandlers.ofString());
-                if (res.statusCode() == 200) return res.body();
-                log.warn("Overpass mirror {} returned {}", url.trim(), res.statusCode());
+                if (res.statusCode() == 200) {
+                    mirrorDownUntil.remove(url);
+                    return res.body();
+                }
+                log.warn("Overpass mirror {} returned {}", url, res.statusCode());
             } catch (InterruptedException e) {
                 throw e;
             } catch (Exception e) {
-                log.warn("Overpass mirror {} failed: {}", url.trim(), e.toString());
+                log.warn("Overpass mirror {} failed: {}", url, e.toString());
             }
+            mirrorDownUntil.put(url, System.currentTimeMillis() + MIRROR_COOLDOWN_MS);
         }
         throw new PlacesUnavailableException();
+    }
+
+    // ------------------------------------------------------------------ Nominatim fallback
+
+    /** category -> Nominatim searches: "amenity=x" uses the structured amenity search, anything else is free text */
+    static final Map<String, List<String>> NOMINATIM_SEARCHES = new LinkedHashMap<>();
+    static {
+        NOMINATIM_SEARCHES.put("court", List.of("amenity=courthouse"));
+        NOMINATIM_SEARCHES.put("police", List.of("amenity=police"));
+        NOMINATIM_SEARCHES.put("legal_aid", List.of("Legal Services Authority", "legal aid"));
+        NOMINATIM_SEARCHES.put("lawyer", List.of("lawyer"));
+        NOMINATIM_SEARCHES.put("notary", List.of("notary"));
+        NOMINATIM_SEARCHES.put("consumer_commission", List.of("consumer commission", "consumer forum"));
+        NOMINATIM_SEARCHES.put("labour_office", List.of("labour office"));
+        NOMINATIM_SEARCHES.put("government_office", List.of("amenity=townhall", "government office"));
+    }
+
+    private final Object nominatimLock = new Object();
+    private long lastNominatimCall = 0;
+
+    /** Searches OpenStreetMap's Nominatim inside the radius' bounding box (1 request/second, per its usage policy). */
+    private List<Place> nominatim(double lat, double lng, int r, Set<String> categories) throws InterruptedException {
+        if (cfg.nominatimUrl() == null || cfg.nominatimUrl().isBlank()) throw new PlacesUnavailableException();
+        double dLat = r / 111_320.0, dLng = r / (111_320.0 * Math.cos(Math.toRadians(lat)));
+        String viewbox = (lng - dLng) + "," + (lat + dLat) + "," + (lng + dLng) + "," + (lat - dLat);
+
+        List<Place> out = new ArrayList<>();
+        int ok = 0;
+        for (String c : categories) {
+            for (String search : NOMINATIM_SEARCHES.getOrDefault(c, List.of())) {
+                String param = search.startsWith("amenity=")
+                        ? "amenity=" + URLEncoder.encode(search.substring(8), StandardCharsets.UTF_8)
+                        : "q=" + URLEncoder.encode(search, StandardCharsets.UTF_8);
+                String url = cfg.nominatimUrl() + "?" + param + "&viewbox=" + viewbox
+                        + "&bounded=1&format=jsonv2&limit=40&extratags=1&addressdetails=1";
+                try {
+                    HttpResponse<String> res;
+                    synchronized (nominatimLock) {
+                        long wait = lastNominatimCall + 1100 - System.currentTimeMillis();
+                        if (wait > 0) Thread.sleep(wait);
+                        res = http.send(HttpRequest.newBuilder(URI.create(url)).timeout(Duration.ofSeconds(10))
+                                .header("User-Agent", USER_AGENT).GET().build(), HttpResponse.BodyHandlers.ofString());
+                        lastNominatimCall = System.currentTimeMillis();
+                    }
+                    if (res.statusCode() != 200) {
+                        log.warn("Nominatim returned {}", res.statusCode());
+                        continue;
+                    }
+                    ok++;
+                    for (JsonNode el : mapper.readTree(res.body())) {
+                        String name = el.path("name").asText("");
+                        if (name.isBlank()) continue;
+                        double pLat = el.path("lat").asDouble(), pLng = el.path("lon").asDouble();
+                        if (haversine(lat, lng, pLat, pLng) > r) continue;
+                        JsonNode x = el.path("extratags");
+                        out.add(new Place(el.path("osm_type").asText() + "/" + el.path("osm_id").asText(), name, c,
+                                pLat, pLng, 0, nominatimAddress(el.path("address")),
+                                text(x, "phone", "contact:phone"), text(x, "website", "contact:website"),
+                                text(x, "opening_hours")));
+                    }
+                } catch (InterruptedException e) {
+                    throw e;
+                } catch (Exception e) {
+                    log.warn("Nominatim search failed: {}", e.toString());
+                }
+            }
+        }
+        if (ok == 0) throw new PlacesUnavailableException();
+        log.info("Overpass unavailable; served {} places from Nominatim", out.size());
+        Map<String, Place> unique = new LinkedHashMap<>();
+        for (Place p : out) unique.putIfAbsent(p.id(), p);
+        return new ArrayList<>(unique.values());
+    }
+
+    private static String nominatimAddress(JsonNode a) {
+        List<String> parts = new ArrayList<>();
+        for (String k : List.of("house_number", "road", "suburb", "city", "town", "village", "postcode")) {
+            String v = a.path(k).asText("");
+            if (!v.isBlank()) parts.add(v);
+        }
+        return String.join(", ", parts);
     }
 
     private static String categorize(JsonNode tags, String name) {
