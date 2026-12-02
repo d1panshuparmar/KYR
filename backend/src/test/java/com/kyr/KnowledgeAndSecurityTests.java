@@ -17,7 +17,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest
 @TestPropertySource(properties = {
-        "kyr.ai.api-key=",               // offline mode: no network calls in tests
+        "kyr.ai.provider=none",          // offline mode: no network calls in tests
+        "kyr.ai.api-key=",
         "kyr.firebase.credentials-path=",
         "kyr.security.data-encryption-key=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
 })

@@ -96,7 +96,8 @@ export default function NearbyPage() {
           <MapContainer center={INDIA_CENTER} zoom={5} scrollWheelZoom className="map">
             <TileLayer
               attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-              url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+              url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+              referrerPolicy="strict-origin-when-cross-origin"
             />
             <Recenter center={center} zoom={radius > 10000 ? 11 : 13} />
             {center && <CircleMarker center={center} radius={8} pathOptions={{ color: '#111', fillColor: '#fff', fillOpacity: 1 }}><Popup>You are here</Popup></CircleMarker>}

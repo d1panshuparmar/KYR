@@ -23,6 +23,7 @@ public class StatusController {
     public Map<String, Object> status() {
         return Map.of(
                 "ai", llm.enabled(),
+                "aiProvider", llm.providerName(),
                 "firebase", firebase.enabled(),
                 "storage", firebase.bucket() != null,
                 "guestChat", props.security().allowGuestChat());
