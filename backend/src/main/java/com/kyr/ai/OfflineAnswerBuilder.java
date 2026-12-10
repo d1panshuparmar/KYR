@@ -33,7 +33,7 @@ public final class OfflineAnswerBuilder {
         LegalArea area = r.areas().get(0).area();
 
         List<AppliedLaw> laws = r.provisions().stream()
-                .filter(sp -> sp.score() > 0.5 || sp.provision().areaId().equals(area.id()))
+                .filter(sp -> sp.provision().areaId().equals(area.id()))
                 .limit(6)
                 .map(sp -> {
                     var p = sp.provision();

@@ -19,6 +19,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @TestPropertySource(properties = {
         "kyr.ai.provider=none",          // offline mode: no network calls in tests
         "kyr.ai.api-key=",
+        "kyr.ai.embeddings.enabled=false",
         "kyr.firebase.credentials-path=",
         "kyr.security.data-encryption-key=MDEyMzQ1Njc4OWFiY2RlZjAxMjM0NTY3ODlhYmNkZWY="
 })
@@ -66,6 +67,8 @@ class KnowledgeAndSecurityTests {
         assertThat(res.answer().applicableLaws()).isNotEmpty();
         assertThat(res.answer().steps()).isNotEmpty();
         assertThat(res.citations()).allMatch(c -> c.verified());
+        assertThat(res.citations()).allSatisfy(c ->
+                assertThat(kb.provision(c.provisionId()).orElseThrow().areaId()).isEqualTo("employment"));
         assertThat(res.conversationId()).isNotNull();
         assertThat(res.persisted()).isTrue();
     }

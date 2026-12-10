@@ -19,6 +19,9 @@ class OpenAiCompatibleClientTest {
         assertEquals("boolean", s.at("/properties/needsLawyer/type").asText());
         assertEquals("integer", s.at("/properties/steps/items/properties/order/type").asText());
         assertFalse(s.at("/properties/understanding/description").asText().isBlank());
+        assertEquals(3, s.at("/properties/applicableLaws/maxItems").asInt());
+        assertEquals(4, s.at("/properties/steps/maxItems").asInt());
+        assertEquals(200, s.at("/properties/applicableLaws/items/properties/explanation/maxLength").asInt());
     }
 
     @Test

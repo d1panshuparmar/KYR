@@ -57,6 +57,7 @@ export default function AnswerCard({ response, answer: answerProp, language = 'e
     <div className="answer">
       <div className="answer-head">
         {answer.legalAreaName && <span className="area-chip">{answer.legalAreaName}</span>}
+        {response?.mode === 'ai' && <span className="badge ok" title="Gemma generated this answer using retrieved knowledge-base context">LLM + knowledge base</span>}
         {response?.classifier?.length > 0 && (
           <span className="muted small">
             Classifier: {response.classifier.map((c) => `${c.name} ${Math.round(c.confidence * 100)}%`).join(' · ')}
@@ -72,8 +73,6 @@ export default function AnswerCard({ response, answer: answerProp, language = 'e
           </button>
         )}
       </div>
-
-      {response?.mode === 'offline' && <p className="notice">{t.offline}</p>}
 
       <Section title={t.understanding} icon="🧭">
         <p>{answer.understanding}</p>
