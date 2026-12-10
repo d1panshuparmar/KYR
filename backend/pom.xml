@@ -18,7 +18,7 @@
     <description>Know Your Rights - law-grounded AI legal assistant (RAG + Claude)</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <anthropic.version>3.3.0</anthropic.version>
         <firebase.version>9.5.0</firebase.version>
     </properties>
