@@ -25,8 +25,8 @@ React (Vite) ──HTTPS + Firebase ID token──▶ Spring Boot API ──▶ 
 `backend/src/main/java/com/kyr/chat/ChatService.java`
 
 1. **Redact**: phone numbers, emails, Aadhaar, PAN, card/account numbers and IFSC codes are masked before anything leaves the server.
-2. **Classify and retrieve**: `KnowledgeBaseService` scores each legal area using keyword/phrase matches (including Hinglish terms such as *dahej*, *kiraya*, *chori*) plus BM25 retrieval evidence. It then re-ranks provisions to favour the top areas. Short follow-ups are retrieved together with the previous question.
-3. **Generate**: Claude receives a static, cached system prompt plus the retrieved provisions (each with a `provisionId`), the standard procedure for the area, the requested language and the user's State. The response is a schema-checked `LegalAnswer` returned through the Anthropic Java SDK's structured outputs. Server-side refusal fallback is turned on.
+2. **Classify and retrieve**: `KnowledgeBaseService` scores each legal area using keyword/phrase matches (including Hinglish terms such as *dahej*, *kiraya*, *chori*) and BM25. When Ollama embeddings are enabled, Nomic semantic retrieval is fused with BM25. Short follow-ups are retrieved together with the previous question.
+3. **Generate**: the configured model receives the retrieved provisions (each with a `provisionId`), the standard procedure for the area, the requested language and the user's State. Claude uses the Anthropic Java SDK's structured outputs; Ollama and other OpenAI-compatible servers return schema-checked JSON.
 4. **Check citations**: every cited provision is checked against the knowledge base. The UI marks each one as "From knowledge base" or "Not in knowledge base – verify".
 5. **Offline mode**: with no `ANTHROPIC_API_KEY`, or if the model call fails, an answer is built from the knowledge base alone, so the app still works.
 
@@ -55,7 +55,7 @@ React (Vite) ──HTTPS + Firebase ID token──▶ Spring Boot API ──▶ 
 
 ## Running locally
 
-Prerequisites: Java 21+, Maven 3.9+, Node 18+.
+Prerequisites: Java 25+, Maven 3.9+, Node 18+.
 
 ### 1. Backend
 
@@ -67,6 +67,22 @@ mvn spring-boot:run
 ```
 
 With no Firebase credentials the backend runs in **local dev mode**: auth is bypassed with a dev user and data is kept in memory.
+
+#### Using local Ollama models
+
+Keep Ollama running locally. The backend uses `gemma3:4b` for answer generation and `nomic-embed-text:latest` to augment its BM25 legal retrieval with semantic search. In PowerShell, set:
+
+```powershell
+$env:KYR_AI_PROVIDER = "openai"
+$env:KYR_LLM_BASE_URL = "http://localhost:11434/v1"
+$env:KYR_LLM_MODEL = "gemma3:4b"
+$env:KYR_EMBEDDINGS_ENABLED = "true"
+$env:KYR_EMBEDDING_BASE_URL = "http://localhost:11434"
+$env:KYR_EMBEDDING_MODEL = "nomic-embed-text:latest"
+mvn spring-boot:run
+```
+
+If needed, download the models first with `ollama pull gemma3:4b` and `ollama pull nomic-embed-text:latest`. If Ollama embeddings are unavailable, retrieval logs a warning and continues with BM25; if chat generation is unavailable, the backend uses its offline knowledge-base answer.
 
 ### 2. Frontend
 
@@ -99,6 +115,14 @@ Voice input needs Chrome, Edge or Safari, and the microphone only works on `loca
 |---|---|---|
 | `ANTHROPIC_API_KEY` | – | Enables Claude answers |
 | `KYR_MODEL` | `claude-opus-5-5` | Model id |
+| `KYR_AI_PROVIDER` | `openai` | Uses the local Ollama-compatible chat endpoint; set `claude` to opt into Claude |
+| `KYR_LLM_MODEL` | `gemma3:4b` | OpenAI-compatible chat model |
+| `KYR_EMBEDDINGS_ENABLED` | `true` | Enables Ollama semantic retrieval alongside BM25 |
+| `KYR_EMBEDDING_BASE_URL` | `http://localhost:11434` | Ollama HTTP API base URL |
+| `KYR_EMBEDDING_MODEL` | `nomic-embed-text:latest` | Local embedding model |
+| `KYR_LLM_MAX_TOKENS` | `0` | `0` omits the explicit output-token cap; Ollama uses its own default |
+| `KYR_LLM_TIMEOUT` | `0` | `0` disables the LLM HTTP request timeout |
+| `KYR_EMBEDDING_TIMEOUT` | `0` | `0` disables the embedding HTTP request timeout |
 | `FIREBASE_CREDENTIALS` / `FIREBASE_PROJECT_ID` / `FIREBASE_STORAGE_BUCKET` | – | Firebase Admin |
 | `KYR_DATA_KEY` | – | Base64 32-byte AES key for chat encryption |
 | `KYR_CORS_ORIGINS` | `http://localhost:5173` | Allowed browser origins |
@@ -119,7 +143,7 @@ Voice input needs Chrome, Edge or Safari, and the microphone only works on `loca
 
 ## Tests
 
-`cd backend && mvn test` runs 20 tests. They cover classification of 13 sample problems into the right legal area, section retrieval, the offline chat pipeline, guest non-persistence, PII redaction, encryption bound to each user, and nearby-places parsing and mirror fallback against a local stand-in Overpass server.
+`cd backend && mvn test` runs 26 tests. They cover classification of 13 sample problems into the right legal area, section retrieval, Ollama embedding retrieval, the offline chat pipeline, guest non-persistence, PII redaction, encryption bound to each user, and nearby-places parsing and mirror fallback against a local stand-in Overpass server.
 
 ## Production notes
 

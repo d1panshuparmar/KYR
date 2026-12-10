@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.kyr.ai.LegalAnswer;
 import com.kyr.ai.LlmService;
 import com.kyr.ai.LlmService.Turn;
-import com.kyr.ai.OfflineAnswerBuilder;
 import com.kyr.ai.PromptBuilder;
 import com.kyr.chat.ChatDtos.AreaGuess;
 import com.kyr.chat.ChatDtos.ChatRequest;
@@ -26,6 +25,8 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * The RAG pipeline:
@@ -82,9 +83,9 @@ public class ChatService {
 
         // Generation
         String grounded = PromptBuilder.buildContext(safeMessage, retrieval, kb.areas(), procedure, language, req.state());
-        Optional<LegalAnswer> ai = llm.answer(recent, grounded);
-        LegalAnswer answer = ai.orElseGet(() -> OfflineAnswerBuilder.build(retrieval, procedure));
-        String mode = ai.isPresent() ? "ai" : "offline";
+        LegalAnswer answer = llm.answer(recent, grounded).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,
+                        "The local language model did not return an answer. Check the backend log and Ollama status, then try again."));
 
         // Procedure/helplines follow the area the model settled on (it may override the classifier)
         String finalArea = kb.area(answer.legalArea()).isPresent() ? answer.legalArea() : primaryArea;
@@ -121,7 +122,7 @@ public class ChatService {
             persisted = true;
         }
 
-        return new ChatResponse(conversationId, mode, answer, citations, guesses, helplines, persisted, DISCLAIMER);
+        return new ChatResponse(conversationId, "ai", answer, citations, guesses, helplines, persisted, DISCLAIMER);
     }
 
     private static List<Turn> trimHistory(List<Turn> all, int turns) {

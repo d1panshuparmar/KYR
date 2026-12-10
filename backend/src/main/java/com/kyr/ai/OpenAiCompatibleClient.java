@@ -45,13 +45,18 @@ class OpenAiCompatibleClient {
 
     OpenAiCompatibleClient(KyrProperties.OpenAi cfg) {
         this.cfg = cfg;
-        this.http = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(10)).build();
+        this.http = HttpClient.newBuilder().build();
         this.schema = schemaFor(LegalAnswer.class);
         this.systemPrompt = PromptBuilder.SYSTEM_PROMPT + """
 
                 Output format: reply with ONE JSON object and nothing else (no markdown, no code fences). \
                 It must match this JSON schema; include every property, using "" or [] when you have nothing:
-                """ + schema.toString();
+                """ + schema.toString() + """
+
+                Keep the answer concise so the complete JSON fits in one response. Include at most 3 relevant laws,
+                4 action steps, 3 documents, and 3 items in each remaining list. Keep each law explanation to 2
+                sentences or fewer. Do not repeat the same advice across fields; never omit urgent safety guidance.
+                """;
     }
 
     String describe() { return cfg.model() + " @ " + cfg.baseUrl(); }
@@ -74,9 +79,10 @@ class OpenAiCompatibleClient {
                 log.error("LLM API error: status={} body={}", res.statusCode(), abbreviate(res.body()));
                 return Optional.empty();
             }
-            JsonNode choice = mapper.readTree(res.body()).path("choices").path(0);
-            if ("length".equals(choice.path("finish_reason").asText())) {
-                log.warn("Answer hit max_tokens; using offline fallback");
+            JsonNode response = mapper.readTree(res.body());
+            JsonNode choice = isLocalOllama() ? response : response.path("choices").path(0);
+            if ("length".equals(choice.path(isLocalOllama() ? "done_reason" : "finish_reason").asText())) {
+                log.warn("Answer hit max_tokens; returning no answer");
                 return Optional.empty();
             }
             String content = stripFences(choice.path("message").path("content").asText(""));
@@ -104,8 +110,17 @@ class OpenAiCompatibleClient {
         ObjectNode body = mapper.createObjectNode();
         body.put("model", cfg.model());
         body.set("messages", messages);
+        if (isLocalOllama()) {
+            body.put("stream", false);
+            ObjectNode options = body.putObject("options").put("temperature", 0.2);
+            options.put("num_ctx", 8192);
+            if (cfg.maxTokens() > 0) options.put("num_predict", cfg.maxTokens());
+            if (withSchema) body.set("format", schema);
+            else body.put("format", "json");
+            return body;
+        }
         body.put("temperature", 0.2);
-        body.put("max_tokens", cfg.maxTokens());
+        if (cfg.maxTokens() > 0) body.put("max_tokens", cfg.maxTokens());
         ObjectNode format = body.putObject("response_format");
         if (withSchema) {
             format.put("type", "json_schema");
@@ -120,13 +135,22 @@ class OpenAiCompatibleClient {
     }
 
     private HttpResponse<String> post(ObjectNode body) throws Exception {
-        String url = cfg.baseUrl().replaceAll("/+$", "") + "/chat/completions";
-        HttpRequest.Builder req = HttpRequest.newBuilder(URI.create(url))
-                .timeout(Duration.ofSeconds(cfg.timeoutSeconds()))
+        String base = cfg.baseUrl().replaceAll("/+$", "");
+        String url = isLocalOllama()
+                ? base.replaceFirst("/v1$", "") + "/api/chat"
+                : base + "/chat/completions";
+        HttpRequest.Builder req = HttpRequest.newBuilder(URI.create(url));
+        if (cfg.timeoutSeconds() > 0) req.timeout(Duration.ofSeconds(cfg.timeoutSeconds()));
+        req
                 .header("Content-Type", "application/json")
                 .POST(HttpRequest.BodyPublishers.ofString(mapper.writeValueAsString(body)));
         if (cfg.apiKey() != null && !cfg.apiKey().isBlank()) req.header("Authorization", "Bearer " + cfg.apiKey());
         return http.send(req.build(), HttpResponse.BodyHandlers.ofString());
+    }
+
+    private boolean isLocalOllama() {
+        String base = cfg.baseUrl() == null ? "" : cfg.baseUrl().toLowerCase();
+        return base.matches("https?://(localhost|127\\.0\\.0\\.1)(:\\d+)?(/v1)?/?");
     }
 
     // ---------------------------------------------------------------- helpers
@@ -208,6 +232,13 @@ class OpenAiCompatibleClient {
             ObjectNode p = typeSchema(rc.getGenericType());
             JsonPropertyDescription d = rc.getAccessor().getAnnotation(JsonPropertyDescription.class);
             if (d != null) p.put("description", d.value());
+            int maxItems = maxItems(record, rc.getName());
+            if (maxItems > 0) p.put("maxItems", maxItems);
+            int maxLength = maxLength(record, rc.getName());
+            if (maxLength > 0) p.put("maxLength", maxLength);
+            if (maxItems > 0 && p.path("items").path("type").asText().equals("string")) {
+                ((ObjectNode) p.get("items")).put("maxLength", maxStringItemLength(rc.getName()));
+            }
             props.set(rc.getName(), p);
             required.add(rc.getName());
         }
@@ -232,5 +263,64 @@ class OpenAiCompatibleClient {
             n.put("type", "string");
         }
         return n;
+    }
+
+    private static int maxItems(Class<?> record, String field) {
+        if (record != LegalAnswer.class) return 0;
+        return switch (field) {
+            case "subIssues", "informationNeeded", "urgentWarnings", "followUpQuestions",
+                    "applicableLaws", "documents" -> 3;
+            case "steps" -> 4;
+            case "placesToVisit" -> 5;
+            default -> 0;
+        };
+    }
+
+    private static int maxLength(Class<?> record, String field) {
+        if (record == LegalAnswer.class) {
+            return switch (field) {
+                case "understanding", "spokenSummary" -> 220;
+                case "legalArea" -> 60;
+                case "legalAreaName" -> 100;
+                default -> 0;
+            };
+        }
+        if (record == LegalAnswer.AppliedLaw.class) {
+            return switch (field) {
+                case "provisionId" -> 80;
+                case "act" -> 120;
+                case "section" -> 100;
+                case "title" -> 140;
+                case "explanation", "annotation", "howItApplies" -> 200;
+                default -> 0;
+            };
+        }
+        if (record == LegalAnswer.ActionStep.class) {
+            return switch (field) {
+                case "title" -> 100;
+                case "details" -> 200;
+                case "timeline" -> 80;
+                case "authority" -> 100;
+                default -> 0;
+            };
+        }
+        if (record == LegalAnswer.RequiredDocument.class) {
+            return switch (field) {
+                case "name" -> 120;
+                case "purpose", "howToObtain" -> 160;
+                default -> 0;
+            };
+        }
+        return 0;
+    }
+
+    private static int maxStringItemLength(String field) {
+        return switch (field) {
+            case "subIssues" -> 80;
+            case "informationNeeded", "followUpQuestions" -> 120;
+            case "urgentWarnings" -> 160;
+            case "placesToVisit" -> 40;
+            default -> 120;
+        };
     }
 }
