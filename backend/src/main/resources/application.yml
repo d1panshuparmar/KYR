@@ -26,14 +26,14 @@ kyr:
   cors-origins: ${KYR_CORS_ORIGINS:http://localhost:5173}
 
   ai:
-    # auto   = Claude when ANTHROPIC_API_KEY is set, otherwise the free OpenAI-compatible server below
+    # Use the local Ollama-compatible server by default. Set KYR_AI_PROVIDER=claude to opt into Claude.
     # claude = Claude only; openai = OpenAI-compatible server only; none = offline knowledge-base answers
-    provider: ${KYR_AI_PROVIDER:auto}
+    provider: ${KYR_AI_PROVIDER:openai}
     # Claude (paid). Read from ANTHROPIC_API_KEY.
     api-key: ${ANTHROPIC_API_KEY:}
     model: ${KYR_MODEL:claude-opus-5-5}
     max-tokens: 16000
-    top-k: 8
+    top-k: 5
     history-turns: 6
     # Free LLM through any OpenAI-compatible API. Default: local Ollama (https://ollama.com).
     #   Groq:       base-url https://api.groq.com/openai/v1, model llama-3.3-70b-versatile, key from console.groq.com
@@ -43,9 +43,17 @@ kyr:
     openai:
       base-url: ${KYR_LLM_BASE_URL:http://localhost:11434/v1}
       api-key: ${KYR_LLM_API_KEY:}
-      model: ${KYR_LLM_MODEL:qwen2.5:7b}
-      max-tokens: ${KYR_LLM_MAX_TOKENS:4096}
-      timeout-seconds: ${KYR_LLM_TIMEOUT:240}
+      model: ${KYR_LLM_MODEL:gemma3:4b}
+      # 0 omits max_tokens and leaves generation size to Ollama's configured default.
+      max-tokens: ${KYR_LLM_MAX_TOKENS:0}
+      # 0 disables the HTTP request timeout (not recommended for remote providers).
+      timeout-seconds: ${KYR_LLM_TIMEOUT:0}
+    embeddings:
+      enabled: ${KYR_EMBEDDINGS_ENABLED:true}
+      base-url: ${KYR_EMBEDDING_BASE_URL:http://localhost:11434}
+      model: ${KYR_EMBEDDING_MODEL:nomic-embed-text:latest}
+      # 0 disables the embedding HTTP request timeout.
+      timeout-seconds: ${KYR_EMBEDDING_TIMEOUT:0}
 
   firebase:
     # Path to a service-account JSON. If empty, GOOGLE_APPLICATION_CREDENTIALS is tried.

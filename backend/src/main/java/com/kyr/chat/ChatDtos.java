@@ -32,7 +32,7 @@ public final class ChatDtos {
 
     public record ChatResponse(
             String conversationId,
-            /** "ai" (Claude + knowledge base) or "offline" (knowledge base only). */
+            /** Always "ai"; requests fail with 503 when model generation fails. */
             String mode,
             LegalAnswer answer,
             List<Citation> citations,

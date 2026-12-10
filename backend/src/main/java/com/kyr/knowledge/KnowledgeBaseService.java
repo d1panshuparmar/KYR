@@ -3,6 +3,7 @@ package com.kyr.knowledge;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.kyr.config.KyrProperties;
 import com.kyr.knowledge.KnowledgeModels.AreaFile;
 import com.kyr.knowledge.KnowledgeModels.Institution;
 import com.kyr.knowledge.KnowledgeModels.LegalArea;
@@ -15,6 +16,7 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Service;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -28,12 +30,15 @@ import java.util.Optional;
 /**
  * The legal knowledge base: legal areas, statutory provisions with annotations, standard
  * procedures and national legal-service institutions. Provides the "R" in RAG:
- * area classification + BM25 retrieval of the provisions that apply to a user's problem.
+ * area classification + BM25 and optional Ollama embedding retrieval of relevant provisions.
  */
 @Service
 public class KnowledgeBaseService {
 
     private static final Logger log = LoggerFactory.getLogger(KnowledgeBaseService.class);
+    private static final double BM25_WEIGHT = 0.55;
+    private static final double SEMANTIC_WEIGHT = 0.45;
+    private static final double RRF_K = 60;
 
     private final ObjectMapper mapper = new ObjectMapper()
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
@@ -41,8 +46,13 @@ public class KnowledgeBaseService {
     private final Map<String, LegalArea> areas = new LinkedHashMap<>();
     private final Map<String, Procedure> procedures = new HashMap<>();
     private final Map<String, Provision> provisions = new LinkedHashMap<>();
+    private final OllamaEmbeddingClient embeddings;
     private List<Institution> institutions = List.of();
     private Bm25Index<Provision> index;
+
+    public KnowledgeBaseService(KyrProperties props) {
+        this.embeddings = new OllamaEmbeddingClient(props.ai().embeddings());
+    }
 
     public record AreaScore(LegalArea area, double score, double confidence) {}
 
@@ -88,7 +98,21 @@ public class KnowledgeBaseService {
     /** Classify the problem into legal areas and retrieve the most relevant provisions. */
     public Retrieval retrieve(String query, int topK) {
         String lower = " " + query.toLowerCase(Locale.ROOT) + " ";
-        List<Bm25Index.Hit<Provision>> hits = index.search(query, 40);
+        List<ScoredProvision> lexicalHits = index.search(query, 40).stream()
+                .map(h -> new ScoredProvision(h.item(), h.score()))
+                .toList();
+        List<OllamaEmbeddingClient.Hit> semanticHits;
+        try {
+            semanticHits = embeddings.search(query, new ArrayList<>(provisions.values()), 40);
+        } catch (IOException e) {
+            log.warn("Ollama semantic retrieval unavailable; continuing with BM25 only: {}", e.getMessage());
+            semanticHits = List.of();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            log.warn("Ollama semantic retrieval interrupted; continuing with BM25 only");
+            semanticHits = List.of();
+        }
+        List<ScoredProvision> hits = combineHits(lexicalHits, semanticHits);
 
         // 1. Area classification: keyword/phrase evidence + retrieval evidence.
         Map<String, Double> areaScore = new HashMap<>();
@@ -102,7 +126,7 @@ public class KnowledgeBaseService {
         }
         for (int i = 0; i < Math.min(10, hits.size()); i++) {
             var h = hits.get(i);
-            areaScore.merge(h.item().areaId(), h.score() / (1 + i * 0.5), Double::sum);
+            areaScore.merge(h.provision().areaId(), h.score() / (1 + i * 0.5), Double::sum);
         }
         double total = areaScore.values().stream().mapToDouble(Double::doubleValue).sum();
         List<AreaScore> ranked = areaScore.entrySet().stream()
@@ -117,7 +141,8 @@ public class KnowledgeBaseService {
         if (ranked.size() > 0) boost.put(ranked.get(0).area().id(), 1.6);
         if (ranked.size() > 1) boost.put(ranked.get(1).area().id(), 1.25);
         List<ScoredProvision> scored = new ArrayList<>(hits.stream()
-                .map(h -> new ScoredProvision(h.item(), h.score() * boost.getOrDefault(h.item().areaId(), 1.0)))
+                .map(h -> new ScoredProvision(h.provision(),
+                        h.score() * boost.getOrDefault(h.provision().areaId(), 1.0)))
                 .sorted(Comparator.comparingDouble(ScoredProvision::score).reversed())
                 .toList());
 
@@ -135,6 +160,29 @@ public class KnowledgeBaseService {
             }
         }
         return new Retrieval(ranked, result);
+    }
+
+    private static List<ScoredProvision> combineHits(
+            List<ScoredProvision> lexical, List<OllamaEmbeddingClient.Hit> semantic) {
+        if (semantic.isEmpty()) return lexical;
+
+        // Reciprocal rank fusion avoids mixing BM25 and cosine similarity score scales.
+        Map<String, Provision> candidates = new LinkedHashMap<>();
+        Map<String, Double> scores = new HashMap<>();
+        for (int i = 0; i < lexical.size(); i++) {
+            Provision p = lexical.get(i).provision();
+            candidates.put(p.id(), p);
+            scores.merge(p.id(), BM25_WEIGHT * RRF_K / (RRF_K + i + 1), Double::sum);
+        }
+        for (int i = 0; i < semantic.size(); i++) {
+            Provision p = semantic.get(i).provision();
+            candidates.put(p.id(), p);
+            scores.merge(p.id(), SEMANTIC_WEIGHT * RRF_K / (RRF_K + i + 1), Double::sum);
+        }
+        return scores.entrySet().stream()
+                .map(e -> new ScoredProvision(candidates.get(e.getKey()), e.getValue()))
+                .sorted(Comparator.comparingDouble(ScoredProvision::score).reversed())
+                .toList();
     }
 
     private static boolean containsTerm(String paddedLower, String term) {

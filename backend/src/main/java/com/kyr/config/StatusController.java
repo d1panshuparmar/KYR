@@ -21,9 +21,13 @@ public class StatusController {
 
     @GetMapping("/api/status")
     public Map<String, Object> status() {
+        boolean openAiProvider = "openai".equals(llm.providerName());
         return Map.of(
                 "ai", llm.enabled(),
                 "aiProvider", llm.providerName(),
+                "aiModel", openAiProvider ? props.ai().openai().model() : props.ai().model(),
+                "semanticRetrieval", props.ai().embeddings().enabled(),
+                "embeddingModel", props.ai().embeddings().model(),
                 "firebase", firebase.enabled(),
                 "storage", firebase.bucket() != null,
                 "guestChat", props.security().allowGuestChat());

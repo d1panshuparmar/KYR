@@ -103,7 +103,6 @@ export default function ChatPage() {
           {STATES.map((s) => <option key={s} value={s}>{s}</option>)}
         </select>
         {messages.length > 0 && <button className="btn ghost small" onClick={newChat}>+ New question</button>}
-        {status && !status.ai && <span className="badge warn" title="No LLM configured on the backend (start Ollama, or set KYR_LLM_* / ANTHROPIC_API_KEY)">Offline KB mode</span>}
       </div>
 
       {messages.length === 0 && (

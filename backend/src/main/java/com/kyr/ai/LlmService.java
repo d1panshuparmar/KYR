@@ -46,7 +46,7 @@ public class LlmService {
 
         if (client != null) log.info("LLM provider: Claude ({})", cfg.model());
         else if (openai != null) log.info("LLM provider: OpenAI-compatible ({})", openai.describe());
-        else log.warn("No LLM configured: assistant runs in offline (knowledge-base only) mode.");
+        else log.warn("No LLM configured: chat requests will fail until a model provider is configured.");
     }
 
     public boolean enabled() { return client != null || openai != null; }
@@ -55,7 +55,7 @@ public class LlmService {
     public String providerName() { return client != null ? "claude" : openai != null ? "openai" : "none"; }
 
     /**
-     * @return the answer, or empty if the model declined / failed (caller falls back to the offline answer).
+     * @return the answer, or empty if the model declined / failed.
      */
     public Optional<LegalAnswer> answer(List<Turn> history, String groundedUserMessage) {
         if (openai != null) return openai.answer(history, groundedUserMessage);
