@@ -55,7 +55,7 @@ React (Vite) ──HTTPS + Firebase ID token──▶ Spring Boot API ──▶ 
 
 ## Running locally
 
-Prerequisites: Java 21+, Maven 3.9+, Node 18+.
+Prerequisites: Java 25+, Maven 3.9+, Node 18+.
 
 ### 1. Backend
 
